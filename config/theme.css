@@ -1,0 +1,155 @@
+/* ============================================================================
+ * Mizak Service — Centralized Blue Theme Variables
+ * All brand colors are defined here so the entire palette can be updated in
+ * one single place.
+ * ============================================================================ */
+
+:root {
+  /* Primary Brand Blues */
+  --mz-primary: #2563eb;
+  --mz-primary-light: #3b82f6;
+  --mz-primary-bright: #60a5fa;
+  --mz-primary-dark: #1d4ed8;
+  --mz-primary-deep: #1e3a8a;
+
+  /* Ice / Cyan Accents (matching the Mizak Service logo) */
+  --mz-accent: #38bdf8;
+  --mz-accent-soft: #7dd3fc;
+  --mz-accent-glow: rgba(56, 189, 248, 0.28);
+
+  /* Surfaces & Backgrounds */
+  --mz-bg: #070d1a;
+  --mz-bg-elevated: #0c1528;
+  --mz-bg-card: #101b33;
+  --mz-bg-hover: #152340;
+  --mz-border: rgba(96, 165, 250, 0.16);
+  --mz-border-strong: rgba(56, 189, 248, 0.35);
+
+  /* Text */
+  --mz-text: #f0f6ff;
+  --mz-text-muted: #94a3b8;
+  --mz-text-dim: #64748b;
+
+  /* Semantic Status Colors */
+  --mz-success: #22c55e;
+  --mz-warning: #f59e0b;
+  --mz-danger: #ef4444;
+  --mz-info: #38bdf8;
+
+  /* Gradients */
+  --mz-gradient-primary: linear-gradient(135deg, var(--mz-primary) 0%, var(--mz-accent) 100%);
+  --mz-gradient-surface: linear-gradient(180deg, rgba(16, 27, 51, 0.92) 0%, rgba(7, 13, 26, 0.98) 100%);
+
+  /* Radii & Shadows */
+  --mz-radius-sm: 8px;
+  --mz-radius-md: 12px;
+  --mz-radius-lg: 18px;
+  --mz-shadow-glow: 0 8px 30px rgba(37, 99, 235, 0.25);
+  --mz-shadow-card: 0 12px 40px rgba(0, 0, 0, 0.45);
+}
+
+/* Override legacy red accents from the imported storefront while keeping layout & animations */
+.r2k-bar {
+  background: var(--mz-gradient-primary) !important;
+}
+
+html.r2k-mo .product-content-image:has(> img.r2k-img-wait:not(.r2k-img-ok)) {
+  background: linear-gradient(100deg, var(--mz-bg-elevated) 35%, var(--mz-bg-hover) 50%, var(--mz-bg-elevated) 65%) 0 0 / 250% 100% !important;
+}
+
+:root {
+  --et_active-color: var(--mz-primary-light);
+  --et_btn-dark-bg-color: var(--mz-primary);
+  --et_btn-dark-bg-color-hover: var(--mz-primary-light);
+  --et_link-color-hover: var(--mz-accent);
+}
+
+.single_add_to_cart_button,
+.r2k-buy-now,
+.r2k-qc-pay,
+.woocommerce-form-login__submit,
+.woocommerce-form-register__submit,
+.r2k-btn--primary {
+  background: var(--mz-gradient-primary) !important;
+  border-color: var(--mz-primary-light) !important;
+  color: #ffffff !important;
+}
+
+.single_add_to_cart_button:hover,
+.r2k-buy-now:hover,
+.r2k-qc-pay:hover {
+  filter: brightness(1.1);
+}
+
+.mz-brand-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--mz-text);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.mz-brand-logo {
+  width: 38px;
+  height: 38px;
+  object-fit: contain;
+  filter: drop-shadow(0 0 8px var(--mz-accent-glow));
+}
+
+/* Ensure header logo never gets cropped across home, shop, and panels */
+.hd__logo .o-logo__m,
+.et_b_header-logo img,
+.site-logo img {
+  width: auto !important;
+  height: 36px !important;
+  max-width: none !important;
+  max-height: 36px !important;
+  overflow: visible !important;
+  object-fit: contain !important;
+}
+.hd__logo .o-logo__m img {
+  width: 36px !important;
+  height: 36px !important;
+  max-width: 36px !important;
+  max-height: 36px !important;
+  object-fit: contain !important;
+}
+
+/* Re-tint legacy imported red hero banner & red Christmas theme elements to match active Mizak theme */
+body.home .elementor-section:first-of-type,
+html.nl-3 body::before,
+.o-bgx .nl-bg,
+.r2k-hero-bg {
+  filter: var(--mz-theme-filter, hue-rotate(205deg) saturate(1.15) brightness(1.05)) !important;
+}
+
+/* Override legacy red text, borders, buttons, top promo bar and stat symbols */
+.nl-top,
+.r2k-promo-bar,
+.elementor-button,
+a.elementor-button,
+.home-cta-primary,
+.r2k-btn-primary,
+[class*="cta"] .elementor-button {
+  background: var(--mz-gradient-primary) !important;
+  border-color: var(--mz-primary-light) !important;
+  color: #ffffff !important;
+}
+
+h1, h1 span,
+.elementor-heading-title,
+.r2k-hero-title,
+.r2k-stat-plus,
+.r2k-accent {
+  --accent: var(--mz-primary-light);
+}
+
+/* Shift entire legacy nl-3 (Noel red) stylesheet tint cleanly to blue when blue theme is active */
+html.nl-3[data-mz-theme="blue"] body,
+html[data-mz-theme="blue"] .o-bgx {
+  --nl-red: var(--mz-primary-light) !important;
+  --r2k-red: var(--mz-primary-light) !important;
+  --r2k-accent: var(--mz-primary-light) !important;
+}

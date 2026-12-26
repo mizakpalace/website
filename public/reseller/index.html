@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="fr" class="nl nl-3 o-bgx o-bgin">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Panel Reseller — Mizak Service</title>
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <script>window.R2K_NOEL={v:3,preview:0,deco:1,iv:4};</script>
+  <link rel="stylesheet" href="/wp-content/uploads/r2k-noel/css/mu-plugins-r2k-home-o-o-9a777e9e97.css" media="all">
+  <link rel="stylesheet" href="/wp-content/mu-plugins/r2k-noel/noel.css" media="all">
+  <link rel="stylesheet" href="/config/theme.css">
+  <script defer src="/config/theme-fx.js"></script>
+  <script defer src="/wp-content/mu-plugins/r2k-noel/noel.js"></script>
+  <style>
+    .hd__logo { display: inline-flex !important; align-items: center !important; gap: 10px !important; }
+    .hd__logo .o-logo__m { width: 26px !important; height: 26px !important; max-width: 26px !important; max-height: 26px !important; flex: none !important; display: inline-flex !important; align-items: center !important; justify-content: center !important; overflow: hidden !important; }
+    .hd__logo .o-logo__m img { width: 26px !important; height: 26px !important; max-width: 26px !important; max-height: 26px !important; object-fit: contain !important; display: block !important; }
+
+    @keyframes mzFadeUp {
+      from { opacity: 0; transform: translate3d(0, 14px, 0) scale(0.99); }
+      to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+    }
+    .mz-anim-in { animation: mzFadeUp .35s cubic-bezier(.22,.61,.36,1) both; }
+
+    .mz-res-section { position: relative; min-height: calc(100vh - 104px); padding: 32px 0 60px; overflow: hidden; }
+    .mz-res-grid { position: relative; z-index: 5; display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 22px; align-items: start; }
+    .mz-glass {
+      background: rgba(14, 10, 11, 0.88);
+      backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.65);
+    }
+    .nav-btn { width: 100%; background: transparent; border: 1px solid transparent; color: #cbd5e1; padding: 10px 14px; border-radius: 10px; display: flex; align-items: center; justify-content: space-between; cursor: pointer; text-align: left; font-size: 13.5px; font-weight: 600; margin-bottom: 4px; transition: background .18s, border-color .18s, color .18s, transform .18s; }
+    .nav-btn:hover { color: #fff; background: rgba(255,255,255,0.06); transform: translateX(4px); }
+    .nav-btn.active { color: #fff; background: rgba(233, 22, 34, 0.16); border-color: rgba(233, 22, 34, 0.45); }
+    .mz-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; padding-bottom: 14px; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    .mz-stats-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 18px; }
+    .mz-stat-box { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 16px; }
+    .mz-stat-box small { color: #94a3b8; font-size: 12px; display: block; margin-bottom: 4px; }
+    .mz-stat-box strong { font-size: 20px; color: #fff; }
+    .mz-card { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 14px; padding: 18px; margin-bottom: 16px; }
+    .mz-input, .mz-select {
+      background: rgba(255,255,255,0.05); color: #fff; border: 1px solid rgba(255,255,255,0.14);
+      border-radius: 10px; padding: 9px 12px; font: inherit; font-size: 13px;
+    }
+    .mz-select option { background: #140c0c; color: #fff; }
+    .mz-row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 14px; }
+    .mz-msg { padding: 10px 14px; border-radius: 10px; margin-bottom: 14px; background: rgba(233,22,34,.15); border: 1px solid rgba(233,22,34,.4); font-size: 13px; color: #fff; display: none; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { text-align: left; padding: 10px; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    th { color: #94a3b8; font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: .04em; }
+    .badge { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 700; }
+    .b-ok { background: rgba(34,197,94,.16); color: #22c55e; }
+    .b-warn { background: rgba(245,158,11,.16); color: #f59e0b; }
+    .b-bad { background: rgba(239,68,68,.16); color: #ef4444; }
+    .btn-sm { padding: 6px 10px !important; font-size: 12px !important; border-radius: 8px !important; }
+    @media (max-width: 960px) { .mz-res-grid, .mz-stats-row { grid-template-columns: 1fr; } }
+  </style>
+<script defer src="/config/store-bridge.js"></script>
+</head>
+<body class="r2k v-o r2k-home-o">
+  <div class="nl-promo nl-promo--3" role="note" data-end="1798153140">
+    <p class="nl-promo__in"><span class="nl-promo__k">Mizak Service</span><b class="nl-promo__p">RESELLER</b><span class="nl-promo__t">Partner Portal</span></p>
+  </div>
+
+  <header class="hd o-hd" data-hd>
+    <div class="wrap"><div class="hd__in">
+      <a class="hd__logo" href="/" aria-label="Mizak Service">
+        <i class="o-logo__m"><img src="/assets/mizak-logo.png" alt="" width="26" height="26"></i>
+        <span>Mizak Service</span>
+      </a>
+      <nav class="o-nav" aria-label="Main">
+        <a href="/">Home</a>
+        <a href="/shop/">Shop</a>
+        <a href="/account/">Account</a>
+        <a class="is-on" href="/reseller/">Reseller</a>
+      </nav>
+      <div class="o-tools">
+        <a class="o-tool o-tool--acc" href="/account/" aria-label="My account"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8.5" r="3.7"></circle><path d="M4.8 20c1.3-3.3 4-5 7.2-5s5.9 1.7 7.2 5"></path></svg></a>
+      </div>
+    </div></div>
+  </header>
+
+  <section class="o-hero mz-res-section" data-o>
+    <div class="o-bg" aria-hidden="true"><i class="im i-s2-cs2 is-on" data-i="0" style="--px:100%;--sz:92%;--ox:26.7cqh"></i></div>
+    <div class="o-shade" aria-hidden="true"></div>
+    <div class="o-beams" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="wrap">
+      <div class="mz-res-grid">
+        <aside class="mz-glass">
+          <div style="margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid rgba(255,255,255,0.08);">
+            <strong style="font-size:15px;">Espace Reseller</strong>
+            <small style="display:block;color:#94a3b8;font-size:12px;">Mizak Service</small>
+          </div>
+          <button class="nav-btn active" data-tab="keys">Mes clés</button>
+          <button class="nav-btn" data-tab="versions">Versions &amp; Updates</button>
+          <div style="border-top:1px solid rgba(255,255,255,0.08);margin:12px 0;"></div>
+          <a class="nav-btn" href="/account/" style="text-decoration:none;">Mon compte</a>
+        </aside>
+
+        <main class="mz-glass">
+          <div class="mz-top">
+            <div style="font-size:13px;color:#94a3b8;">Reseller &nbsp;›&nbsp; <strong id="crumb" style="color:#fff;">Mes clés</strong></div>
+            <a href="/" class="btn o-glass btn-sm">Retour boutique</a>
+          </div>
+          <div id="msg" class="mz-msg"></div>
+          <div id="panel" class="mz-anim-in">Chargement...</div>
+        </main>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    let currentTab = 'keys';
+    function csrf() {
+      const m = document.cookie.match(/(?:^|; )mz_csrf=([^;]+)/);
+      return m ? decodeURIComponent(m[1]) : '';
+    }
+    async function api(url, opts = {}) {
+      const res = await fetch(url, { ...opts, headers: { 'Content-Type': 'application/json', 'x-csrf-token': csrf(), ...(opts.headers || {}) } });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.error || 'Erreur API');
+      return data;
+    }
+    function notify(txt) {
+      const el = document.getElementById('msg');
+      el.textContent = txt;
+      el.style.display = 'block';
+    }
+
+    async function showTab(name) {
+      currentTab = name;
+      document.querySelectorAll('.nav-btn[data-tab]').forEach(b => b.classList.toggle('active', b.dataset.tab === name));
+      document.getElementById('crumb').textContent = name === 'keys' ? 'Mes clés' : 'Versions & Updates';
+      document.getElementById('msg').style.display = 'none';
+      const panel = document.getElementById('panel');
+      panel.classList.remove('mz-anim-in');
+      void panel.offsetWidth;
+      panel.classList.add('mz-anim-in');
+
+      try {
+        const { reseller, products } = await api('/api/reseller/overview');
+        if (name === 'keys') {
+          const { keys } = await api('/api/reseller/keys');
+          panel.innerHTML = `
+            <div class="mz-stats-row" style="grid-template-columns:repeat(4,1fr);">
+              <div class="mz-stat-box"><small>ID Reseller</small><strong><code>${reseller.reseller_code}</code></strong></div>
+              <div class="mz-stat-box"><small>Crédit (-50% actif)</small><strong>${(reseller.credit_balance/100).toFixed(2)} €</strong></div>
+              <div class="mz-stat-box"><small>Quota utilisé</small><strong>${reseller.keys_used} / ${reseller.key_quota || '∞'}</strong></div>
+              <div class="mz-stat-box"><small>Expiration panel</small><strong>${reseller.panel_expires_at ? new Date(reseller.panel_expires_at).toLocaleDateString('fr-FR') : 'Lifetime'}</strong></div>
+            </div>
+            <div class="mz-card">
+              <h3 style="margin:0 0 12px;">Générer des clés (-50% tarif reseller)</h3>
+              <form id="rf" class="mz-row" style="margin:0 0 10px;">
+                <select id="rp" class="mz-select" onchange="updatePlans()">${products.map(p => `<option value="${p.id}">${p.name}</option>`).join('') || '<option value="">Aucun produit autorisé</option>'}</select>
+                <select id="rplan" class="mz-select"></select>
+                <input id="rc" class="mz-input" type="number" value="1" min="1" max="50" style="width:90px">
+                <button class="btn btn--primary btn-sm">Générer</button>
+              </form>
+              <div class="mz-row" style="margin:0;">
+                <input id="rsearch" class="mz-input" placeholder="Rechercher clé / produit..." oninput="filterResKeys(this.value)" style="flex:1;min-width:180px;">
+                <button type="button" class="btn o-glass btn-sm" onclick="copyUnusedKeys()">Copier clés libres</button>
+              </div>
+            </div>
+            <div style="overflow-x:auto;"><table><thead><tr><th>Clé</th><th>Produit</th><th>Client</th><th>Statut</th><th>HWID Resets</th><th>Actions</th></tr></thead><tbody id="keysTbody"></tbody></table></div>
+            <div id="keysPager" class="mz-row" style="justify-content:space-between;margin-top:14px;margin-bottom:0;"></div>`;
+          window.__resAllKeys = keys;
+          window.__resKeys = keys;
+          window.__resLimit = reseller.hwid_reset_limit;
+          window.__resPage = Math.min(window.__resPage || 1, Math.max(1, Math.ceil(keys.length / 10)));
+          window.filterResKeys = (q) => {
+            const s = String(q || '').trim().toLowerCase();
+            window.__resKeys = s ? window.__resAllKeys.filter(k => k.key_value.toLowerCase().includes(s) || k.product_name.toLowerCase().includes(s) || k.status.toLowerCase().includes(s)) : window.__resAllKeys;
+            window.renderKeysPage(1);
+          };
+          window.copyUnusedKeys = () => {
+            const list = window.__resAllKeys.filter(k => k.status === 'unused').map(k => k.key_value).join('\n');
+            if (!list) return notify('Aucune clé libre à copier.');
+            navigator.clipboard.writeText(list);
+            notify('Clés libres copiées dans le presse-papiers !');
+          };
+          window.renderKeysPage = (p) => {
+            const perPage = 10;
+            const totalPages = Math.max(1, Math.ceil(window.__resKeys.length / perPage));
+            const page = Math.min(Math.max(1, p), totalPages);
+            window.__resPage = page;
+            const slice = window.__resKeys.slice((page - 1) * perPage, page * perPage);
+            keysTbody.innerHTML = slice.map(k => `<tr>
+                <td><code>${k.key_value}</code></td>
+                <td>${k.product_name}</td>
+                <td>${k.owner_username || '-'}</td>
+                <td><span class="badge ${k.status==='active'?'b-ok':k.status==='unused'?'b-warn':'b-bad'}">${k.status}</span></td>
+                <td>${k.hwid_resets_used}/${window.__resLimit}</td>
+                <td>
+                  <button class="btn o-glass btn-sm" onclick="resetHwid(${k.id})">Reset HWID</button>
+                  <button class="btn o-glass btn-sm" onclick="resetIp(${k.id})">Reset IP</button>
+                  ${k.status==='unused' ? `<button class="btn o-glass btn-sm" style="color:#f87171;" onclick="delKey(${k.id})">Suppr (+crédit)</button>` : ''}
+                </td>
+              </tr>`).join('') || '<tr><td colspan="6">Aucune clé générée.</td></tr>';
+            keysPager.innerHTML = window.__resKeys.length > 0 ? `
+              <div class="mz-row" style="margin:0;">
+                <button class="btn o-glass btn-sm" onclick="renderKeysPage(${page - 1})" ${page <= 1 ? 'disabled' : ''}>← Précédent</button>
+                <span style="font-size:13px;color:#94a3b8;">Page <strong style="color:#fff;">${page}</strong> / ${totalPages} (${window.__resKeys.length} clés)</span>
+                <button class="btn o-glass btn-sm" onclick="renderKeysPage(${page + 1})" ${page >= totalPages ? 'disabled' : ''}>Suivant →</button>
+              </div>
+              <div class="mz-row" style="margin:0;min-width:200px;">
+                <input type="range" min="1" max="${totalPages}" value="${page}" oninput="renderKeysPage(Number(this.value))" style="width:160px;accent-color:var(--mz-primary);">
+              </div>` : '';
+          };
+          renderKeysPage(window.__resPage);
+          window.updatePlans = () => {
+            const p = products.find(x => x.id === Number(rp.value));
+            const plans = p?.plans || [];
+            rplan.innerHTML = plans.map(pl => `<option value="${pl.id}">${pl.label} — ${(pl.reseller_price_cents/100).toFixed(2)} € (-50%)</option>`).join('') || '<option value="">1 jour — 1.50 € (-50%)</option>';
+          };
+          updatePlans();
+          document.getElementById('rf').onsubmit = async (e) => {
+            e.preventDefault();
+            try {
+              await api('/api/reseller/keys', { method: 'POST', body: JSON.stringify({ product_id: Number(rp.value), plan_id: rplan.value ? Number(rplan.value) : null, count: Number(rc.value) }) });
+              notify('Clé(s) générée(s) et crédit décompté (-50%) !');
+              showTab('keys');
+            } catch (err) { notify(err.message); }
+          };
+        } else {
+          const { versions } = await api('/api/reseller/versions');
+          panel.innerHTML = `
+            <table><thead><tr><th>Produit</th><th>Version</th><th>Changelog</th><th>Date</th></tr></thead><tbody>
+              ${versions.map(v => `<tr><td>${v.product_name}</td><td><strong>${v.version}</strong></td><td>${v.changelog || '-'}</td><td>${v.created_at}</td></tr>`).join('') || '<tr><td colspan="4">Aucune version disponible.</td></tr>'}
+            </tbody></table>`;
+        }
+      } catch (err) {
+        panel.innerHTML = `<p style="color:#f87171;">${err.message}. Connectez-vous en tant que reseller sur <a href="/account/" style="color:#fff;">/account/</a>.</p>`;
+      }
+    }
+
+    async function resetHwid(id) {
+      try { await api(`/api/reseller/keys/${id}/reset-hwid`, { method: 'POST' }); notify('HWID réinitialisé.'); showTab('keys'); } catch (e) { notify(e.message); }
+    }
+    async function resetIp(id) {
+      try { await api(`/api/reseller/keys/${id}/reset-ip`, { method: 'POST' }); notify('IP réinitialisée.'); showTab('keys'); } catch (e) { notify(e.message); }
+    }
+    async function delKey(id) {
+      try {
+        const res = await api(`/api/reseller/keys/${id}`, { method: 'DELETE' });
+        const ref = res.refunded_cents ? ` (+${(res.refunded_cents/100).toFixed(2)} € remboursés)` : '';
+        notify(`Clé non utilisée supprimée et remise en stock${ref}.`);
+        showTab('keys');
+      } catch (e) { notify(e.message); }
+    }
+
+    document.querySelectorAll('.nav-btn[data-tab]').forEach(b => b.onclick = () => showTab(b.dataset.tab));
+    showTab('keys');
+  </script>
+</body>
+</html>

@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="fr" class="nl nl-3 o-bgx o-bgin">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Panier &amp; Achat — Mizak Service</title>
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <script>window.R2K_NOEL={v:3,preview:0,deco:1,iv:4};</script>
+  <link rel="stylesheet" href="/wp-content/uploads/r2k-noel/css/mu-plugins-r2k-home-o-o-9a777e9e97.css" media="all">
+  <link rel="stylesheet" href="/wp-content/mu-plugins/r2k-noel/noel.css" media="all">
+  <link rel="stylesheet" href="/config/theme.css">
+  <script defer src="/config/theme-fx.js"></script>
+  <script defer src="/wp-content/mu-plugins/r2k-noel/noel.js"></script>
+  <style>
+    .hd__logo { display: inline-flex !important; align-items: center !important; gap: 10px !important; }
+    .hd__logo .o-logo__m { width: 26px !important; height: 26px !important; max-width: 26px !important; max-height: 26px !important; flex: none !important; overflow: hidden !important; display: inline-flex !important; align-items: center !important; }
+    .hd__logo .o-logo__m img { width: 26px !important; height: 26px !important; object-fit: contain !important; }
+    .mz-shop-sec { position: relative; min-height: calc(100vh - 104px); padding: 36px 0 60px; overflow: hidden; }
+    .mz-grid { position: relative; z-index: 5; display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 24px; align-items: start; }
+    .mz-glass { background: rgba(14, 10, 11, 0.88); backdrop-filter: blur(18px); border: 1px solid rgba(255,255,255,0.10); border-radius: 18px; padding: 24px; box-shadow: 0 24px 70px rgba(0,0,0,0.65); }
+    .mz-input, .mz-select { width: 100%; background: rgba(255,255,255,0.05); color: #fff; border: 1px solid rgba(255,255,255,0.14); border-radius: 10px; padding: 10px 14px; font: inherit; font-size: 14px; margin-bottom: 12px; }
+    .mz-select option { background: #140c0c; color: #fff; }
+    .mz-item { display: flex; justify-content: space-between; align-items: center; padding: 14px; border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; margin-bottom: 10px; background: rgba(255,255,255,0.03); }
+    .mz-msg { padding: 10px 14px; border-radius: 10px; margin-bottom: 14px; background: rgba(56,189,248,.14); border: 1px solid rgba(56,189,248,.4); font-size: 13px; color: #fff; display: none; }
+    @media (max-width: 900px) { .mz-grid { grid-template-columns: 1fr; } }
+  </style>
+<script defer src="/config/store-bridge.js"></script>
+</head>
+<body class="r2k v-o r2k-home-o">
+  <div class="nl-promo nl-promo--3" role="note" data-end="1798153140">
+    <p class="nl-promo__in"><span class="nl-promo__k">Mizak Service</span><b class="nl-promo__p">CART</b><span class="nl-promo__t">Instant Delivery</span></p>
+  </div>
+
+  <header class="hd o-hd" data-hd>
+    <div class="wrap"><div class="hd__in">
+      <a class="hd__logo" href="/"><i class="o-logo__m"><img src="/assets/mizak-logo.png" alt="" width="26" height="26"></i><span>Mizak Service</span></a>
+      <nav class="o-nav"><a href="/">Home</a><a href="/shop/">Shop</a><a href="/account/">Account</a><a class="is-on" href="/cart/">Cart</a></nav>
+    </div></div>
+  </header>
+
+  <section class="o-hero mz-shop-sec" data-o>
+    <div class="o-bg" aria-hidden="true"><i class="im i-s2-cs2 is-on" data-i="0" style="--px:100%;--sz:92%;--ox:26.7cqh"></i></div>
+    <div class="o-shade" aria-hidden="true"></div>
+    <div class="o-beams" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="wrap">
+      <div id="msg" class="mz-msg" style="position:relative;z-index:6;"></div>
+      <div class="mz-grid">
+        <div class="mz-glass">
+          <h2 style="margin:0 0 14px;">Ajouter au panier</h2>
+          <select id="prodSel" class="mz-select" onchange="renderPlans()"></select>
+          <select id="planSel" class="mz-select"></select>
+          <button class="btn btn--primary" type="button" onclick="addToCart()">+ Ajouter au panier</button>
+          <hr style="border:none;border-top:1px solid rgba(255,255,255,0.08);margin:20px 0;">
+          <h3 style="margin:0 0 12px;">Votre panier</h3>
+          <div id="cartList">Panier vide.</div>
+        </div>
+
+        <div class="mz-glass">
+          <h2 style="margin:0 0 14px;">Paiement sécurisé</h2>
+          <div style="display:flex;gap:8px;">
+            <input id="couponInput" class="mz-input" placeholder="Code promo (ex: MIZAK20)" style="margin:0;">
+            <button class="btn o-glass" type="button" onclick="applyCoupon()" style="white-space:nowrap;">Appliquer</button>
+          </div>
+          <div id="discountInfo" style="color:#22c55e;font-size:13px;margin:8px 0 14px;"></div>
+          <label style="display:block;font-size:13px;color:#94a3b8;margin-bottom:6px;">Moyen de paiement</label>
+          <select id="provSel" class="mz-select" onchange="coinWrap.style.display=this.value==='crypto'?'block':'none'">
+            <option value="crypto">Crypto — Exodus (LTC / BTC / ETH)</option>
+            <option value="stripe">Carte Bancaire (Stripe)</option>
+            <option value="paypal">PayPal</option>
+          </select>
+          <div id="coinWrap">
+            <label style="display:block;font-size:13px;color:#94a3b8;margin-bottom:6px;">Réseau Crypto</label>
+            <select id="coinSel" class="mz-select">
+              <option value="LTC">Litecoin (LTC)</option>
+              <option value="BTC">Bitcoin (BTC)</option>
+              <option value="ETH">Ethereum (ETH)</option>
+            </select>
+          </div>
+          <div style="display:flex;justify-content:space-between;font-size:18px;font-weight:800;margin:14px 0;">
+            <span>Total</span><span id="totalPrice">0.00 €</span>
+          </div>
+          <button class="btn btn--primary" type="button" style="width:100%;justify-content:center;" onclick="payNow()">Passer commande</button>
+          <div id="cryptoBox" style="display:none;margin-top:18px;padding:14px;border-radius:12px;border:1px solid rgba(56,189,248,0.35);background:rgba(56,189,248,0.08);">
+            <strong style="display:block;margin-bottom:6px;">Paiement Exodus (<span id="cbCoin"></span>)</strong>
+            <small style="color:#94a3b8;display:block;margin-bottom:8px;">Envoyez le montant exact à cette adresse puis collez votre TXID :</small>
+            <div style="display:flex;gap:8px;margin-bottom:10px;">
+              <input id="cbAddr" class="mz-input" readonly style="margin:0;font-size:12px;">
+              <button class="btn o-glass" type="button" onclick="navigator.clipboard.writeText(cbAddr.value);notify('Adresse copiée !')">Copier</button>
+            </div>
+            <input id="cbTxid" class="mz-input" placeholder="Collez votre Transaction ID (TXID / Hash)">
+            <button class="btn btn--primary" type="button" style="width:100%;justify-content:center;" onclick="submitTx()">Envoyer mon TXID</button>
+          </div>
+          <div id="paypalBox" style="display:none;margin-top:18px;padding:14px;border-radius:12px;border:1px solid rgba(56,189,248,0.35);background:rgba(56,189,248,0.08);">
+            <strong style="display:block;margin-bottom:6px;">Paiement PayPal (Envoi entre proches / F&amp;F)</strong>
+            <div style="padding:10px;border-radius:8px;background:rgba(245,158,11,0.14);border:1px solid rgba(245,158,11,0.4);color:#fde68a;font-size:12.5px;margin-bottom:10px;line-height:1.45;">
+              ⚠️ <strong>Paiement non instantané :</strong> la livraison par PayPal se fait après vérification manuelle. Une fois le paiement envoyé, <strong>crée un groupe / ouvre un ticket sur Discord</strong> avec ta preuve de paiement.
+            </div>
+            <small id="ppNoteInfo" style="color:#94a3b8;display:block;margin-bottom:10px;">Envoyez en <strong>Entre proches</strong> sans frais.</small>
+            <a id="ppPayLink" href="#" target="_blank" class="btn btn--primary" style="width:100%;justify-content:center;margin-bottom:8px;display:none;">Payer via PayPal.me</a>
+            <a href="https://discord.gg/mizak" target="_blank" class="btn o-glass" style="width:100%;justify-content:center;margin-bottom:10px;">Ouvrir un ticket / groupe sur Discord</a>
+            <input id="ppTxId" class="mz-input" placeholder="Pseudo PayPal ou ID de transaction">
+            <button class="btn o-glass" type="button" style="width:100%;justify-content:center;" onclick="verifyPayPal()">Envoyer ma confirmation PayPal</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    let catalog = [];
+    let cart = JSON.parse(localStorage.getItem('mz_cart') || '[]');
+    let activeCoupon = null;
+
+    function csrf() {
+      const m = document.cookie.match(/(?:^|; )mz_csrf=([^;]+)/);
+      return m ? decodeURIComponent(m[1]) : '';
+    }
+    function notify(t) { msg.textContent = t; msg.style.display = 'block'; }
+    function saveCart() { localStorage.setItem('mz_cart', JSON.stringify(cart)); renderCart(); }
+
+    async function loadCatalog() {
+      const res = await fetch('/api/payments/catalog');
+      const data = await res.json();
+      catalog = data.products || [];
+      prodSel.innerHTML = catalog.map(p => `<option value="${p.id}">${p.name}</option>`).join('');
+      renderPlans();
+      renderCart();
+    }
+    function renderPlans() {
+      const p = catalog.find(x => x.id === Number(prodSel.value));
+      planSel.innerHTML = (p?.plans || []).map(pl => `<option value="${pl.id}">${pl.label} — ${(pl.price_cents/100).toFixed(2)} €</option>`).join('');
+    }
+    function addToCart() {
+      const p = catalog.find(x => x.id === Number(prodSel.value));
+      const pl = p?.plans.find(x => x.id === Number(planSel.value));
+      if (!p || !pl) return;
+      cart.push({ product_id: p.id, product_name: p.name, plan_id: pl.id, plan_label: pl.label, price_cents: pl.price_cents });
+      saveCart();
+    }
+    function removeFromCart(idx) { cart.splice(idx, 1); saveCart(); }
+    function renderCart() {
+      if (!cart.length) {
+        cartList.innerHTML = '<p style="color:#94a3b8;">Votre panier est vide.</p>';
+        totalPrice.textContent = '0.00 €';
+        return;
+      }
+      cartList.innerHTML = cart.map((it, i) => `<div class="mz-item"><div><strong>${it.product_name}</strong><br><small style="color:#94a3b8;">${it.plan_label}</small></div><div><strong>${(it.price_cents/100).toFixed(2)} €</strong> <button class="btn o-glass" style="padding:4px 8px;font-size:12px;margin-left:8px;" onclick="removeFromCart(${i})">✕</button></div></div>`).join('');
+      let sum = cart.reduce((a, b) => a + b.price_cents, 0);
+      if (activeCoupon) {
+        sum = activeCoupon.discount_type === 'percent' ? Math.max(0, Math.round(sum * (1 - activeCoupon.discount_value / 100))) : Math.max(0, sum - activeCoupon.discount_value);
+      }
+      totalPrice.textContent = (sum / 100).toFixed(2) + ' €';
+    }
+    async function applyCoupon() {
+      const res = await fetch('/api/payments/validate-coupon', {
+        method: 'POST', headers: { 'Content-Type': 'application/json', 'x-csrf-token': csrf() },
+        body: JSON.stringify({ code: couponInput.value })
+      });
+      const data = await res.json();
+      if (!res.ok) return notify(data.error || 'Coupon invalide');
+      activeCoupon = data;
+      discountInfo.textContent = `Coupon ${data.code} appliqué (-${data.discount_type === 'percent' ? data.discount_value + '%' : (data.discount_value/100).toFixed(2) + '€'})`;
+      renderCart();
+    }
+    let lastCryptoOrderIds = [];
+    async function payNow() {
+      if (!cart.length) return notify('Ajoutez au moins un produit au panier.');
+      const createdIds = [];
+      let totalPaid = 0;
+      let lastWallet = null;
+      lastCryptoOrderIds = [];
+      for (const item of cart) {
+        const res = await fetch('/api/payments/create-checkout', {
+          method: 'POST', headers: { 'Content-Type': 'application/json', 'x-csrf-token': csrf() },
+          body: JSON.stringify({
+            product_id: item.product_id || null,
+            plan_id: item.plan_id || null,
+            slug: item.slug || null,
+            product_name: item.product_name || null,
+            plan_label: item.plan_label || 'Standard',
+            price_cents: item.price_cents || 1000,
+            provider: provSel.value,
+            crypto_coin: coinSel.value,
+            coupon_code: activeCoupon?.code || null
+          })
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          if (res.status === 401) return notify('Connectez-vous sur /account/ avant de passer commande.');
+          return notify(data.error || 'Erreur paiement.');
+        }
+        createdIds.push('#' + data.order_id);
+        lastCryptoOrderIds.push(data.order_id);
+        totalPaid += data.amount_cents;
+        if (data.wallet_address) lastWallet = { coin: data.crypto_coin, addr: data.wallet_address };
+        if (data.provider === 'paypal') {
+          paypalBox.style.display = 'block';
+          if (data.paypal_note) ppNoteInfo.innerHTML = `Envoyez <strong>${(data.amount_cents/100).toFixed(2)} €</strong> en <strong>Envoi entre proches (F&F)</strong> avec la note <code>${data.paypal_note}</code>.`;
+          if (data.paypal_me || data.paypal_approve_url) {
+            ppPayLink.href = data.paypal_me || data.paypal_approve_url;
+            ppPayLink.style.display = 'inline-flex';
+          }
+          if (data.paypal_order_id) ppTxId.value = data.paypal_order_id;
+        }
+      }
+      cart = [];
+      saveCart();
+      if (lastWallet) {
+        cbCoin.textContent = lastWallet.coin;
+        cbAddr.value = lastWallet.addr;
+        cryptoBox.style.display = 'block';
+        notify(`Commande(s) ${createdIds.join(', ')} créée(s) — ${(totalPaid/100).toFixed(2)} € en ${lastWallet.coin}.`);
+      } else {
+        notify(`Commande(s) ${createdIds.join(', ')} créée(s) (${(totalPaid/100).toFixed(2)} € via ${provSel.value}).`);
+      }
+    }
+    async function submitTx() {
+      if (!lastCryptoOrderIds.length) return;
+      const tx = cbTxid.value.trim();
+      if (!tx) return notify('Collez votre TXID.');
+      notify('Vérification automatique sur la blockchain en cours...');
+      for (const oid of lastCryptoOrderIds) {
+        const res = await fetch('/api/payments/submit-tx', {
+          method: 'POST', headers: { 'Content-Type': 'application/json', 'x-csrf-token': csrf() },
+          body: JSON.stringify({ order_id: oid, coin: cbCoin.textContent, txid: tx })
+        });
+        const data = await res.json();
+        if (!res.ok) return notify(data.error || 'TXID invalide.');
+        notify(data.message);
+        if (data.pending) {
+          setTimeout(async () => {
+            const r2 = await fetch('/api/payments/submit-tx', {
+              method: 'POST', headers: { 'Content-Type': 'application/json', 'x-csrf-token': csrf() },
+              body: JSON.stringify({ order_id: oid, coin: cbCoin.textContent, txid: tx })
+            });
+            const d2 = await r2.json().catch(() => ({}));
+            if (d2.paid) notify(d2.message);
+          }, 15000);
+        }
+      }
+      cbTxid.value = '';
+    }
+    async function verifyPayPal() {
+      const qs = new URLSearchParams(window.location.search);
+      const oid = lastCryptoOrderIds[0] || Number(qs.get('order_id'));
+      if (!oid) return notify('Aucune commande PayPal à confirmer.');
+      const res = await fetch('/api/payments/submit-paypal-ff', {
+        method: 'POST', headers: { 'Content-Type': 'application/json', 'x-csrf-token': csrf() },
+        body: JSON.stringify({ order_id: oid, ff_ref: ppTxId.value })
+      });
+      const data = await res.json();
+      if (!res.ok) return notify(data.error || 'Référence PayPal invalide.');
+      ppTxId.value = '';
+      notify(data.message);
+    }
+    loadCatalog();
+  </script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+{
+  "name": "mizak-service",
+  "version": "1.0.0",
+  "description": "Mizak Service — Plateforme e-commerce, licences, resellers, hébergement sécurisé et API loader",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "bot": "node server/bot.js",
+    "dev": "node --watch server/index.js",
+    "seed": "node server/db/seed.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cookie-parser": "^1.4.7",
+    "discord.js": "^14.28.1",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "express-rate-limit": "^7.5.0",
+    "helmet": "^8.0.0",
+    "multer": "^1.4.5-lts.1"
+  }
+}

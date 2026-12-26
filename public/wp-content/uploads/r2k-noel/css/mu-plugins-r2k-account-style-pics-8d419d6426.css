@@ -1,0 +1,101 @@
+/* =====================================================================================================================
+   R2K — « Les images des produits » (piste A choisie le 1er déc. 2026 ; voir pics.php). Partout où un produit est cité,
+   sa propre image est à côté de son nom. Rien d'autre : pas de teinte, de trait, de lueur, de dégradé, de nouvelle
+   couleur. Vignette : coins arrondis, fond #130b0c, bord #2b2b2b (celui des cartes).
+   Commande annulée ou remboursée : image en gris (sa licence n'est plus active).
+   ===================================================================================================================== */
+
+/* ---------- Vignette ---------- */
+body.r2k-pics .r2k-pic {
+  display: block; flex: none;
+  width: 44px !important; height: 44px !important; max-width: none !important; min-width: 0 !important;
+  margin: 0 !important; padding: 0 !important;
+  object-fit: cover; border-radius: 10px !important;
+  background: #130b0c; border: 1px solid #2b2b2b !important; box-shadow: none !important;
+}
+body.r2k-pics .r2k-off .r2k-pic,
+body.r2k-pics .r2k-off.r2k-ordercell .r2k-pic { filter: grayscale(1); opacity: .5; }
+
+/* ---------- Connexion : avantages sans icônes ; les meilleures ventes rejoignent les chiffres ---------- */
+body.r2k-pics.r2k-acc .content-page #customer_login .r2k-benefit { gap: 0; }
+body.r2k-pics.r2k-acc .content-page #customer_login .r2k-benefits { gap: 18px; }
+body.r2k-pics.r2k-acc .content-page #customer_login .r2k-best {
+  grid-column: 1 / -1;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 14px;
+  padding: 12px 18px 13px; border-top: 1px solid #2a1a1b;
+}
+body.r2k-pics.r2k-acc .content-page #customer_login .r2k-best__label {
+  color: #9a9a9a; font: 600 11.5px/1.2 Inter, sans-serif; letter-spacing: .1em; text-transform: uppercase;
+}
+body.r2k-pics.r2k-acc .content-page #customer_login .r2k-best__list { display: flex; gap: 8px; }
+body.r2k-pics.r2k-acc .content-page #customer_login .r2k-best__item { display: block; border-radius: 10px; text-decoration: none !important; }
+body.r2k-pics.r2k-acc .content-page #customer_login .r2k-best__item:hover .r2k-pic { border-color: #3a3a3a !important; }
+body.r2k-pics.r2k-acc .content-page #customer_login .r2k-best__item:focus-visible { outline: 2px solid #ec323c !important; outline-offset: 2px; }
+
+/* ---------- Tableau de bord : « Recent orders », l'image du premier produit devant chaque commande ---------- */
+body.r2k-pics.r2k-acc .content-page .r2k-recent__item--pic .r2k-recent__link {
+  grid-template-columns: 40px minmax(0, 1fr) 138px 76px 16px;
+  gap: 12px;
+}
+body.r2k-pics.r2k-acc .content-page .r2k-recent__link > .r2k-pic { width: 40px !important; height: 40px !important; }
+/* « + 1 more » passe à la ligne au lieu de couper le nom du produit */
+body.r2k-pics.r2k-acc .content-page .r2k-recent__item--pic .r2k-recent__line { flex-wrap: wrap; row-gap: 2px; }
+body.r2k-pics.r2k-acc .content-page .r2k-recent__item--pic .r2k-recent__first { text-wrap: pretty; }
+
+/* ---------- Liste des commandes : image + premier produit dans la colonne « Order » ---------- */
+body.r2k-pics .r2k-ordercell { display: flex; align-items: center; gap: 12px; min-width: 0; }
+body.r2k-pics .r2k-ordercell .r2k-pic { width: 40px !important; height: 40px !important; }
+body.r2k-pics .r2k-ordercell__text { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; min-width: 0; }
+body.r2k-pics .r2k-ordercell__product { display: block; color: #bdbdbd; font: 500 13px/1.3 Inter, sans-serif; overflow-wrap: anywhere; text-wrap: pretty; }
+body.r2k-pics .r2k-ordercell__more { color: #8c8c8c; font-weight: 500; white-space: nowrap; }
+body.r2k-pics.r2k-acc .content-page .woocommerce table.woocommerce-orders-table tbody tr.order:has(.r2k-ordercell) th.woocommerce-orders-table__cell-order-number { white-space: normal !important; }
+/* ordinateur : cellules un peu moins larges (14 px, la première garde 18 px) et montant au-dessus de « for N items »,
+   pour faire de la place au produit sans couper son nom */
+@media (min-width: 992px) {
+  body.r2k-pics.r2k-acc .content-page .woocommerce table.woocommerce-orders-table:has(.r2k-ordercell) thead th,
+  body.r2k-pics.r2k-acc .content-page .woocommerce table.woocommerce-orders-table:has(.r2k-ordercell) tbody tr.order th,
+  body.r2k-pics.r2k-acc .content-page .woocommerce table.woocommerce-orders-table:has(.r2k-ordercell) tbody tr.order td { padding-left: 14px !important; padding-right: 14px !important; }
+  body.r2k-pics.r2k-acc .content-page .woocommerce table.woocommerce-orders-table:has(.r2k-ordercell) thead th.woocommerce-orders-table__header-order-number,
+  body.r2k-pics.r2k-acc .content-page .woocommerce table.woocommerce-orders-table:has(.r2k-ordercell) tbody tr.order th.woocommerce-orders-table__cell-order-number { padding-left: 18px !important; }
+  body.r2k-pics.r2k-acc .content-page .woocommerce table.woocommerce-orders-table:has(.r2k-ordercell) tbody td.woocommerce-orders-table__cell-order-total > .woocommerce-Price-amount { display: block; margin-bottom: 3px; }
+}
+/* tablette (lignes sur deux étages) : la date s'aligne sur le texte, pas sur l'image */
+@media (min-width: 768px) and (max-width: 991px) {
+  body.r2k-pics.r2k-acc .content-page .woocommerce table.woocommerce-orders-table tbody tr.order:has(.r2k-ordercell) td.woocommerce-orders-table__cell-order-date { padding-left: 52px !important; }
+}
+/* téléphone : l'image à gauche, le nom du produit sur toute la largeur sous le numéro */
+@media (max-width: 767px) {
+  body.r2k-pics.r2k-acc .content-page .woocommerce table.woocommerce-orders-table tbody tr.order:has(.r2k-ordercell) {
+    grid-template-columns: 40px minmax(0, 1fr) auto;
+    grid-template-areas: "thumb num total" "thumb prod prod" "thumb date status" "act act act";
+    column-gap: 12px; row-gap: 4px;
+  }
+  body.r2k-pics.r2k-acc .content-page .woocommerce table.woocommerce-orders-table tbody tr.order:has(.r2k-ordercell) th.woocommerce-orders-table__cell-order-number,
+  body.r2k-pics.r2k-acc .content-page .woocommerce table.woocommerce-orders-table tbody tr.order .r2k-ordercell,
+  body.r2k-pics.r2k-acc .content-page .woocommerce table.woocommerce-orders-table tbody tr.order .r2k-ordercell__text { display: contents !important; }
+  body.r2k-pics.r2k-acc .content-page .woocommerce table.woocommerce-orders-table tbody tr.order .r2k-ordercell > .r2k-pic { grid-area: thumb; align-self: start; }
+  body.r2k-pics.r2k-acc .content-page .woocommerce table.woocommerce-orders-table tbody tr.order .r2k-ordercell__text > a { grid-area: num; justify-self: start; align-self: center; }
+  body.r2k-pics.r2k-acc .content-page .woocommerce table.woocommerce-orders-table tbody tr.order .r2k-ordercell__product { grid-area: prod; min-width: 0; font-size: 13.5px; }
+}
+
+/* ---------- Reçu « Product / Total » : petite image devant chaque produit ---------- */
+body.r2k-pics .r2k-line { display: flex; align-items: center; gap: 12px; min-width: 0; }
+body.r2k-pics .r2k-line .r2k-pic { width: 32px !important; height: 32px !important; border-radius: 8px !important; }
+body.r2k-pics .r2k-line__text { min-width: 0; }
+body.r2k-pics.r2k-acc.woocommerce-view-order .content-page .woocommerce-MyAccount-content table.woocommerce-table--order-details.shop_table.order_details tbody tr.r2k-lined td,
+body.r2k-pics.r2k-thanks-page.r2k-pay-page .r2k-thanks .r2k-thanks__body table.woocommerce-table--order-details.shop_table.order_details tbody tr.r2k-lined td { vertical-align: middle !important; }
+
+/* ---------- Téléphone ---------- */
+@media (max-width: 767px) {
+  body.r2k-pics.r2k-acc .content-page .r2k-recent__item--pic .r2k-recent__link {
+    grid-template-columns: 40px minmax(0, 1fr) auto 14px;
+    grid-template-areas: "thumb id id chev" "thumb status total chev";
+    column-gap: 12px;
+  }
+  body.r2k-pics.r2k-acc .content-page .r2k-recent__link > .r2k-pic { grid-area: thumb; align-self: center; }
+  /* reçu : les deux cellules gardent la même hauteur (traits continus), le prix se centre sur l'image */
+  body.r2k-pics.r2k-acc.woocommerce-view-order .content-page .woocommerce-MyAccount-content table.woocommerce-table--order-details.shop_table.order_details tbody tr.r2k-lined td.product-total,
+  body.r2k-pics.r2k-thanks-page.r2k-pay-page .r2k-thanks .r2k-thanks__body table.woocommerce-table--order-details.shop_table.order_details tbody tr.r2k-lined td.product-total { display: flex !important; align-items: center; justify-content: flex-end; }
+  body.r2k-pics.r2k-acc .content-page #customer_login .r2k-best { padding: 12px 14px 13px; }
+  body.r2k-pics.r2k-acc .content-page #customer_login .r2k-best__item .r2k-pic { width: 40px !important; height: 40px !important; }
+}

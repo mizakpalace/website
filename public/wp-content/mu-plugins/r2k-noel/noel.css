@@ -1,0 +1,98 @@
+/* Habillage de Noël de r2kshop.com. Une classe par version sur <html> : nl-1 neige, nl-2 guirlande, nl-3 rouge,
+   nl-4 sapin. Rien ici ne touche le site sans l'une de ces classes. */
+
+/* ---------- commun : le calque de neige et la neige posée ---------- */
+.nl-snow { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; pointer-events: none; }
+html[class*="nl-"] .v-o .o-dust { display: none; }
+html[class*="nl-"] .v-o .o-in { position: relative; z-index: 1; }
+.nl-pile { position: absolute; z-index: 2; pointer-events: none; }
+/* version 3 : neige devant toute la page (sous l'en-tête collant, le menu du téléphone et les fenêtres) */
+.nl-snowall { position: fixed; top: 0; left: 0; z-index: 40; width: 100%; height: 100vh; height: 100lvh; pointer-events: none; }   /* lvh : la barre d'adresse du téléphone qui bouge ne relance pas la neige */
+html.nl-1 .v-o .o-h1, html.nl-3 .v-o .o-h1 { position: relative; }
+/* ailleurs que sur l'accueil : quelques flocons derrière l'en-tête seulement, rien sur le contenu */
+.nl-top { position: absolute; left: 0; right: 0; top: 0; height: 420px; z-index: 2; pointer-events: none; -webkit-mask-image: linear-gradient(180deg, #000 30%, transparent); mask-image: linear-gradient(180deg, #000 30%, transparent); }
+
+/* la neige est blanche : le titre prend la couleur de la boutique pour qu'on la voie */
+html.nl-1 .v-o .o-h1 { color: #ff8410; }
+html.nl-3 .v-o .o-h1 { color: #f3222e; }
+.nl-hat { position: absolute; left: -.37em; top: -.66em; width: 1.12em; height: .95em; transform: rotate(-15deg); z-index: 3; pointer-events: none; filter: drop-shadow(0 .06em .07em rgba(0,0,0,.55)); }
+
+/* ---------- 1. Neige : lumière un peu plus froide sur le visuel, l'orange reste la seule couleur ---------- */
+html.nl-1 .v-o .o-beams i { background: linear-gradient(180deg, rgba(255,226,196,.26), rgba(255,190,130,.07) 55%, transparent 86%); }
+
+/* ---------- 2. Guirlande ---------- */
+.nl-lights { position: absolute; left: 0; right: 0; top: 0; z-index: 3; width: 100%; pointer-events: none; }
+html.nl-2 .v-o .o-hero { --lit: 0; }
+html.nl-2 .v-o .o-bg { filter: brightness(.82) saturate(.95); }
+html.nl-2 .v-o .o-beams { display: none; }
+html.nl-2 .v-o .hd { border-bottom-color: rgba(255,255,255,.1); }
+
+/* ---------- 3. Rouge : les couleurs et les images de toutes les pages sont repeintes par rouge.php ; ici, le décor ---------- */
+html.nl-3 .v-o .o-beams i { background: linear-gradient(180deg, rgba(255,150,140,.24), rgba(255,70,70,.07) 55%, transparent 86%); }
+/* badge « Best seller » : texte blanc, plus lisible sur le rouge que le noir prévu pour l'orange */
+html.nl-3 .r2k-bs.r2k-bs--s1, html.nl-3 .r2k-bs.r2k-bs--s3 { background: linear-gradient(135deg, #ec2f38, #b90d1b); color: #fff; }
+html.nl-3 .v-o .o-badge { color: #fff; }
+html.nl-3 .stock.in-stock::before { color: #fff; }
+/* petit bonnet sur le logo du menu (sauf sur l'accueil, où il est sur le titre) */
+html.nl-3 .v-o .o-logo__m { position: relative; overflow: visible; }
+html.nl-3 .v-o .hd .nl-hat.is-logo { display: block; left: -2px; top: -9px; width: 25px; height: 21px; transform: rotate(-14deg); filter: drop-shadow(0 1px 1px rgba(0,0,0,.5)); }
+/* ---------- ligne de promotion tout en haut (posée par r2k-noel.php avant l'en-tête ; elle part au défilement) ----------
+   1 neige : bande rouge plus claire au centre, neige qui tombe, « -20% » dans une pastille sombre où la neige se pose
+   2 lumière : fond presque noir, lumière rouge qui monte du bas, fil lumineux en bas, reflet qui passe sur « -20% »
+   3 comme 2, avec le temps qui reste (« Ends in 5d 14h 32m ») à la place de « for 6 days » */
+.nl-promo { position: relative; z-index: 51; overflow: hidden; color: #fff; }
+.nl-promo__in { position: relative; z-index: 1; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 14px; min-height: 50px; margin: 0; padding: 7px 16px 6px; font: 600 14px/1.3 Inter, "Segoe UI", system-ui, Arial, sans-serif; letter-spacing: .01em; text-align: center; }
+.nl-promo__k { font: 800 12px/1 var(--hd, Archivo), "Arial Black", sans-serif; font-stretch: 125%; letter-spacing: .12em; text-transform: uppercase; white-space: nowrap; }
+.nl-promo__p { position: relative; display: inline-block; font: 900 15px/1 var(--hd, Archivo), "Arial Black", sans-serif; font-stretch: 125%; letter-spacing: .02em; white-space: nowrap; }
+.nl-promo__t { text-wrap: balance; }
+.nl-promo__d { white-space: nowrap; }
+
+.nl-promo--1 { background: linear-gradient(90deg, #64040e, #ad0f1a 22%, #d3171f 50%, #ad0f1a 78%, #64040e); box-shadow: inset 0 1px 0 rgba(255,255,255,.16), inset 0 -1px 0 rgba(0,0,0,.4); }
+.nl-promo--1 .nl-promo__p { font-size: 16px; padding: 7px 12px 6px; border-radius: 8px; background: linear-gradient(180deg, #52030b, #2c0105); box-shadow: inset 0 0 0 1px rgba(255,255,255,.14), 0 2px 8px rgba(40,0,5,.45); }
+.nl-promo--1 .nl-promo__k { color: rgba(255,255,255,.94); }
+
+.nl-promo--2, .nl-promo--3 { background: radial-gradient(46% 200% at 50% 128%, rgba(233,22,34,.66), rgba(233,22,34,.18) 52%, transparent 86%), linear-gradient(180deg, #0b0305, #1a0509); }
+.nl-promo--2::after, .nl-promo--3::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; height: 1px; background: linear-gradient(90deg, rgba(255,45,58,.3), rgba(255,45,58,.9) 24%, #ff9aa0 50%, rgba(255,45,58,.9) 76%, rgba(255,45,58,.3)); box-shadow: 0 0 12px 1px rgba(255,40,52,.6); }
+.nl-promo--2 .nl-promo__k, .nl-promo--3 .nl-promo__k { color: rgba(255,255,255,.92); }
+.nl-promo--2 .nl-promo__p, .nl-promo--3 .nl-promo__p { font-size: 18px; color: #ff3341; background: linear-gradient(100deg, #ff2f3d 42%, #ffd9dc 50%, #ff2f3d 58%); background-size: 320% 100%; background-position: 100% 0; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; animation: nl-shine 6s ease-in-out 1.2s infinite; }
+.nl-promo--2 .nl-promo__t, .nl-promo--3 .nl-promo__t { color: #f3e7e8; }
+@keyframes nl-shine { 0%, 58% { background-position: 100% 0; } 88%, 100% { background-position: 0 0; } }
+
+.nl-promo__c { color: rgba(255,255,255,.7); white-space: nowrap; }
+.nl-promo__c b { color: #fff; font-weight: 700; font-variant-numeric: tabular-nums; }
+/* ---------- 4. Sapin : le visuel laisse la place à l'arbre ---------- */
+html.nl-4 .v-o .o-bg, html.nl-4 .v-o .o-beams { display: none; }
+html.nl-4 .v-o .o-hero { background: #070708; }
+html.nl-4 .v-o .o-shade { background:
+  radial-gradient(60% 70% at 73% 56%, rgba(120,58,8,.34), rgba(60,28,4,.14) 45%, transparent 72%),
+  linear-gradient(180deg, transparent 80%, #070708 99%); z-index: -3; }
+.nl-tree { position: absolute; top: 0; right: 0; bottom: 0; width: 58%; height: 100%; z-index: 0; cursor: grab; touch-action: pan-y; }
+.nl-tree.is-drag { cursor: grabbing; }
+.nl-tree.is-hit { cursor: pointer; }
+html.nl-4 .v-o .o-game { display: none; }
+/* le bloc de texte couvre toute la largeur : il laisse passer la souris vers l'arbre, sauf sur les boutons */
+html.nl-4 .v-o .o-in, html.nl-4 .v-o .o-in > * { pointer-events: none; }
+html.nl-4 .v-o .o-in a { pointer-events: auto; }
+.v-o .o-in .nl-name { margin-top: 18px; color: #fff; font: 800 clamp(20px, 2.3vw, 32px)/1 var(--hd); font-stretch: 125%; letter-spacing: .01em; word-spacing: .1em; text-transform: uppercase; }
+.nl-name em { font-style: normal; color: var(--o); }
+
+/* ---------- barre de choix, en aperçu privé seulement ---------- */
+.nl-bar { position: fixed; left: 50%; bottom: 18px; z-index: 9990; display: flex; gap: 2px; padding: 4px; transform: translateX(-50%); border: 1px solid rgba(255,255,255,.18); border-radius: 12px; background: rgba(12,12,14,.94); box-shadow: 0 10px 30px rgba(0,0,0,.5); font: 600 14px/1 Inter, system-ui, sans-serif; }
+.nl-bar a { padding: 11px 14px; border-radius: 8px; color: #c9c9cf; text-decoration: none; white-space: nowrap; }
+.nl-bar a:hover { color: #fff; }
+.nl-bar a.is-on { background: #fff; color: #111; }
+
+@media (max-width: 900px) {
+  .nl-bar { font-size: 13px; }
+  .nl-bar a { padding: 11px 9px; }
+  .nl-tree { left: 0; right: 0; bottom: auto; top: 34px; width: 100%; height: 392px; }
+  html.nl-4 .v-o .o-in { padding-top: 366px; }
+  html.nl-4 .v-o .o-shade { background: radial-gradient(90% 300px at 50% 260px, rgba(120,58,8,.34), transparent 75%); }
+  .v-o .o-in .nl-name { margin-top: 12px; font-size: clamp(18px, 5.6vw, 26px); }
+}
+@media (max-width: 640px) {
+  .nl-promo__k { display: none; }
+  .nl-promo__in { min-height: 46px; gap: 6px 10px; padding: 8px 12px 7px; font-size: 13px; }
+  .nl-promo--1 .nl-promo__p { font-size: 14px; padding: 6px 10px 5px; }
+  .nl-promo--2 .nl-promo__p, .nl-promo--3 .nl-promo__p { font-size: 16px; }
+}

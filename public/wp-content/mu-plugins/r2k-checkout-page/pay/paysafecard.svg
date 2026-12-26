@@ -1,0 +1,5 @@
+<svg width="39" height="25" fill="none" xmlns="http://www.w3.org/2000/svg">
+	<rect x=".7" y=".724" width="37.4" height="23" rx="1.5" fill="#16161b"/>
+	<rect x=".7" y=".724" width="37.4" height="23" rx="1.5" stroke="#3b3b44"/>
+	<text x="19.4" y="14.6" text-anchor="middle" textLength="32" lengthAdjust="spacingAndGlyphs" font-family="Arial, Helvetica, sans-serif" font-size="7" font-weight="700" fill="#fff">paysafecard</text>
+</svg>

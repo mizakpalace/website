@@ -1,0 +1,684 @@
+<!doctype html>
+<html lang="fr" class="nl nl-3 o-bgx o-bgin">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Panel Admin — Mizak Service</title>
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <script>window.R2K_NOEL={v:3,preview:0,deco:1,iv:4};</script>
+  <link rel="stylesheet" href="/wp-content/uploads/r2k-noel/css/mu-plugins-r2k-home-o-o-9a777e9e97.css" media="all">
+  <link rel="stylesheet" href="/wp-content/mu-plugins/r2k-noel/noel.css" media="all">
+  <link rel="stylesheet" href="/config/theme.css">
+  <script defer src="/config/theme-fx.js"></script>
+  <script defer src="/wp-content/mu-plugins/r2k-noel/noel.js"></script>
+  <style>
+    .hd__logo { display: inline-flex !important; align-items: center !important; gap: 10px !important; }
+    .hd__logo .o-logo__m { width: 26px !important; height: 26px !important; max-width: 26px !important; max-height: 26px !important; flex: none !important; display: inline-flex !important; align-items: center !important; justify-content: center !important; overflow: hidden !important; }
+    .hd__logo .o-logo__m img { width: 26px !important; height: 26px !important; max-width: 26px !important; max-height: 26px !important; object-fit: contain !important; display: block !important; }
+
+    @keyframes mzFadeUp {
+      from { opacity: 0; transform: translate3d(0, 14px, 0) scale(0.99); }
+      to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+    }
+    .mz-anim-in { animation: mzFadeUp .35s cubic-bezier(.22,.61,.36,1) both; }
+
+    .mz-admin-section { position: relative; min-height: calc(100vh - 104px); padding: 32px 0 60px; overflow: hidden; }
+    .mz-admin-grid { position: relative; z-index: 5; display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 22px; align-items: start; }
+    .mz-glass {
+      background: rgba(14, 10, 11, 0.88);
+      backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.65);
+    }
+    .nav-btn { width: 100%; background: transparent; border: 1px solid transparent; color: #cbd5e1; padding: 10px 14px; border-radius: 10px; display: flex; align-items: center; justify-content: space-between; cursor: pointer; text-align: left; font-size: 13.5px; font-weight: 600; margin-bottom: 4px; transition: background .18s, border-color .18s, color .18s, transform .18s; }
+    .nav-btn:hover { color: #fff; background: rgba(255,255,255,0.06); transform: translateX(4px); }
+    .nav-btn.active { color: #fff; background: rgba(233, 22, 34, 0.16); border-color: rgba(233, 22, 34, 0.45); }
+    .mz-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; padding-bottom: 14px; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    .mz-card { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 14px; padding: 18px; margin-bottom: 16px; }
+    .mz-input, .mz-select {
+      background: rgba(255,255,255,0.05); color: #fff; border: 1px solid rgba(255,255,255,0.14);
+      border-radius: 10px; padding: 9px 12px; font: inherit; font-size: 13px;
+    }
+    .mz-select option { background: #140c0c; color: #fff; }
+    .mz-input:focus, .mz-select:focus { outline: none; border-color: #e91622; }
+    .mz-row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 14px; }
+    .mz-msg { padding: 10px 14px; border-radius: 10px; margin-bottom: 14px; background: rgba(233,22,34,.15); border: 1px solid rgba(233,22,34,.4); font-size: 13px; color: #fff; display: none; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { text-align: left; padding: 10px 10px; border-bottom: 1px solid rgba(255,255,255,0.08); vertical-align: middle; }
+    th { color: #94a3b8; font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: .04em; }
+    .badge { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 700; }
+    .b-ok { background: rgba(34,197,94,.16); color: #22c55e; }
+    .b-warn { background: rgba(245,158,11,.16); color: #f59e0b; }
+    .b-bad { background: rgba(239,68,68,.16); color: #ef4444; }
+    .btn-sm { padding: 6px 10px !important; font-size: 12px !important; border-radius: 8px !important; }
+    @media (max-width: 960px) { .mz-admin-grid { grid-template-columns: 1fr; } }
+  </style>
+<script defer src="/config/store-bridge.js"></script>
+</head>
+<body class="r2k v-o r2k-home-o">
+  <div class="nl-promo nl-promo--3" role="note" data-end="1798153140">
+    <p class="nl-promo__in"><span class="nl-promo__k">Mizak Service</span><b class="nl-promo__p">ADMIN</b><span class="nl-promo__t">Control Center</span></p>
+  </div>
+
+  <header class="hd o-hd" data-hd>
+    <div class="wrap"><div class="hd__in">
+      <a class="hd__logo" href="/" aria-label="Mizak Service">
+        <i class="o-logo__m"><img src="/assets/mizak-logo.png" alt="" width="26" height="26"></i>
+        <span>Mizak Service</span>
+      </a>
+      <nav class="o-nav" aria-label="Main">
+        <a href="/">Home</a>
+        <a href="/shop/">Shop</a>
+        <a href="/account/">Account</a>
+        <a class="is-on" href="/admin/">Admin</a>
+      </nav>
+      <div class="o-tools">
+        <a class="o-tool o-tool--acc" href="/account/" aria-label="My account"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8.5" r="3.7"></circle><path d="M4.8 20c1.3-3.3 4-5 7.2-5s5.9 1.7 7.2 5"></path></svg></a>
+      </div>
+    </div></div>
+  </header>
+
+  <section class="o-hero mz-admin-section" data-o>
+    <div class="o-bg" aria-hidden="true"><i class="im i-s2-cs2 is-on" data-i="0" style="--px:100%;--sz:92%;--ox:26.7cqh"></i></div>
+    <div class="o-shade" aria-hidden="true"></div>
+    <div class="o-beams" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="wrap">
+      <div class="mz-admin-grid">
+        <aside class="mz-glass">
+          <div style="margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid rgba(255,255,255,0.08);">
+            <strong style="font-size:15px;">Administration</strong>
+            <small style="display:block;color:#94a3b8;font-size:12px;">Mizak Service</small>
+          </div>
+          <button class="nav-btn active" data-tab="users">Utilisateurs</button>
+          <button class="nav-btn" data-tab="keys">Clés</button>
+          <button class="nav-btn" data-tab="products">Produits &amp; Offres</button>
+          <button class="nav-btn" data-tab="categories">Catégories</button>
+          <button class="nav-btn" data-tab="versions">Versions</button>
+          <button class="nav-btn" data-tab="files">Fichiers (.zip)</button>
+          <button class="nav-btn" data-tab="resellers">Resellers</button>
+          <button class="nav-btn" data-tab="coupons">Coupons</button>
+          <button class="nav-btn" data-tab="orders">Commandes</button>
+          <button class="nav-btn" data-tab="cms">Personnalisation</button>
+          <button class="nav-btn" data-tab="themes">Thèmes &amp; Maintenance</button>
+          <button class="nav-btn" data-tab="logs">Journal d'audit</button>
+        </aside>
+
+        <main class="mz-glass">
+          <div class="mz-top">
+            <div style="font-size:13px;color:#94a3b8;">Admin &nbsp;›&nbsp; <strong id="crumb" style="color:#fff;">Utilisateurs</strong></div>
+            <a href="/account/" class="btn o-glass btn-sm">Mon compte</a>
+          </div>
+          <div id="kpiBar" class="mz-row" style="gap:10px;"></div>
+          <div id="msg" class="mz-msg"></div>
+          <div id="panel" class="mz-anim-in">Chargement...</div>
+        </main>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const TAB_LABELS = {
+      users: 'Utilisateurs', keys: 'Clés', products: 'Produits & Offres', categories: 'Catégories',
+      versions: 'Versions', files: 'Fichiers (.zip)', resellers: 'Resellers',
+      coupons: 'Coupons', orders: 'Commandes', cms: 'Personnalisation', themes: 'Thèmes & Maintenance', logs: "Journal d'audit"
+    };
+    let currentTab = 'users';
+
+    function csrf() {
+      const m = document.cookie.match(/(?:^|; )mz_csrf=([^;]+)/);
+      return m ? decodeURIComponent(m[1]) : '';
+    }
+    async function api(url, opts = {}) {
+      const isForm = opts.body instanceof FormData;
+      const headers = isForm ? { 'x-csrf-token': csrf() } : { 'Content-Type': 'application/json', 'x-csrf-token': csrf(), ...(opts.headers || {}) };
+      const res = await fetch(url, { ...opts, headers });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.error || 'Erreur API');
+      return data;
+    }
+    function notify(txt) {
+      const el = document.getElementById('msg');
+      el.textContent = txt;
+      el.style.display = 'block';
+    }
+
+    async function showTab(name) {
+      currentTab = name;
+      document.querySelectorAll('.nav-btn[data-tab]').forEach(b => b.classList.toggle('active', b.dataset.tab === name));
+      document.getElementById('crumb').textContent = TAB_LABELS[name] || name;
+      document.getElementById('msg').style.display = 'none';
+      const panel = document.getElementById('panel');
+      panel.classList.remove('mz-anim-in');
+      void panel.offsetWidth;
+      panel.classList.add('mz-anim-in');
+
+      try {
+        api('/api/admin/stats').then(({ stats }) => {
+          kpiBar.innerHTML = [
+            ['Utilisateurs', stats.users],
+            ['Clés actives', stats.active_keys],
+            ['Clés libres', stats.unused_keys],
+            ['Commandes payées', stats.paid_orders],
+            ['Revenu total', (stats.revenue_cents / 100).toFixed(2) + ' €'],
+            ['Resellers', stats.resellers],
+          ].map(([k, v]) => `<div class="mz-card" style="padding:10px 14px;margin:0;flex:1;min-width:115px;"><small style="color:#94a3b8;display:block;font-size:11px;">${k}</small><strong style="font-size:16px;">${v}</strong></div>`).join('');
+        }).catch(() => {});
+        if (name === 'users') {
+          const q = document.getElementById('uq')?.value || '';
+          const { users } = await api('/api/admin/users' + (q ? `?q=${encodeURIComponent(q)}` : ''));
+          panel.innerHTML = `
+            <div class="mz-row">
+              <input id="uq" class="mz-input" placeholder="Rechercher un username..." value="${q}">
+              <button class="btn btn--primary btn-sm" onclick="showTab('users')">Rechercher</button>
+            </div>
+            <div style="overflow-x:auto;"><table><thead><tr><th>ID</th><th>Username</th><th>Email / Discord</th><th>Rôle</th><th>HWID / IP</th><th>Statut</th><th>Actions</th></tr></thead><tbody>
+              ${users.map(u => `<tr>
+                <td>#${u.id}</td>
+                <td><strong>${u.username}</strong></td>
+                <td>${u.email || '-'}<br><small style="color:#94a3b8;">${u.discord_id || '-'}</small></td>
+                <td>
+                  <select class="mz-select" style="padding:4px 8px;font-size:12px;" onchange="act('/api/admin/users/${u.id}/role','PUT','users',{role:this.value})">
+                    ${['client','reseller','admin'].map(r => `<option value="${r}" ${u.role===r?'selected':''}>${r}</option>`).join('')}
+                  </select>
+                </td>
+                <td><code>${u.hwid || '-'}</code><br><small style="color:#94a3b8;">${u.last_ip || '-'}</small></td>
+                <td><span class="badge ${u.is_banned ? 'b-bad' : 'b-ok'}">${u.is_banned ? 'Banni' : 'Actif'}</span></td>
+                <td>
+                  <button class="btn o-glass btn-sm" onclick="userDetail(${u.id})">Fiche</button>
+                  <button class="btn o-glass btn-sm" onclick="act('/api/admin/users/${u.id}/reset-hwid','POST','users')">HWID</button>
+                  <button class="btn o-glass btn-sm" onclick="act('/api/admin/users/${u.id}/reset-ip','POST','users')">IP</button>
+                  <button class="btn o-glass btn-sm" onclick="resetUserPwd(${u.id})">MDP</button>
+                  <button class="btn o-glass btn-sm" onclick="banUser(${u.id}, ${u.is_banned ? 0 : 1})">${u.is_banned ? 'Déban' : 'Ban'}</button>
+                </td>
+              </tr>`).join('')}
+            </tbody></table></div>`;
+        } else if (name === 'keys') {
+          const [{ keys }, { products }] = await Promise.all([api('/api/admin/keys'), api('/api/admin/products')]);
+          const opts = products.map(p => `<option value="${p.id}">${p.name}</option>`).join('');
+          panel.innerHTML = `
+            <div class="mz-card">
+              <h3 style="margin:0 0 12px;">Générer des clés &amp; Compensation</h3>
+              <form id="kf" class="mz-row" style="margin:0 0 10px;">
+                <select id="kp" class="mz-select">${opts}</select>
+                <select id="kpreset" class="mz-select" onchange="kd.style.display=this.value==='custom'?'inline-block':'none'">
+                  <option value="86400">1 jour</option>
+                  <option value="259200">Week-end (3j)</option>
+                  <option value="604800">1 semaine (7j)</option>
+                  <option value="2592000">1 mois (30j)</option>
+                  <option value="lifetime">Lifetime</option>
+                  <option value="custom">Personnalisée</option>
+                </select>
+                <input id="kd" class="mz-input" type="number" placeholder="Secondes" style="width:130px;display:none;">
+                <input id="kc" class="mz-input" type="number" value="1" min="1" max="500" style="width:85px" title="Nombre de clés">
+                <button class="btn btn--primary btn-sm">Générer</button>
+              </form>
+              <div class="mz-row" style="margin:0;">
+                <button type="button" class="btn o-glass btn-sm" onclick="compensateKeys(86400)">+24h compensation (produit sélectionné)</button>
+                <button type="button" class="btn o-glass btn-sm" onclick="exportTableCsv('mizak-keys.csv')">Exporter CSV</button>
+              </div>
+            </div>
+            <div style="overflow-x:auto;"><table><thead><tr><th>Clé</th><th>Produit</th><th>Compte</th><th>Statut</th><th>Expiration</th><th>Actions</th></tr></thead><tbody>
+              ${keys.map(k => `<tr>
+                <td><code>${k.key_value}</code></td>
+                <td>${k.product_name}</td>
+                <td>${k.owner_username || '-'}</td>
+                <td><span class="badge ${k.status==='active'?'b-ok':k.status==='unused'?'b-warn':'b-bad'}">${k.status}</span></td>
+                <td>${k.expires_at ? new Date(k.expires_at).toLocaleString('fr-FR') : 'Lifetime'}</td>
+                <td>
+                  <button class="btn o-glass btn-sm" onclick="act('/api/admin/keys/${k.id}/time','POST','keys',{delta_seconds:86400})">+1j</button>
+                  <button class="btn o-glass btn-sm" onclick="act('/api/admin/keys/${k.id}/time','POST','keys',{delta_seconds:-86400})">-1j</button>
+                  <button class="btn o-glass btn-sm" onclick="act('/api/admin/keys/${k.id}/reset-hwid','POST','keys')">HWID</button>
+                  <button class="btn o-glass btn-sm" onclick="act('/api/admin/keys/${k.id}/reset-ip','POST','keys')">IP</button>
+                  <button class="btn o-glass btn-sm" onclick="act('/api/admin/keys/${k.id}/status','POST','keys',{status:'${k.status==='banned'?'active':'banned'}'})">${k.status==='banned'?'Déban':'Ban'}</button>
+                  <button class="btn o-glass btn-sm" onclick="act('/api/admin/keys/${k.id}/status','POST','keys',{status:'blacklisted'})">Blacklist</button>
+                  <button class="btn o-glass btn-sm" style="color:#f87171;" onclick="act('/api/admin/keys/${k.id}','DELETE','keys')">Suppr</button>
+                </td>
+              </tr>`).join('')}
+            </tbody></table></div>`;
+          kf.onsubmit = async (e) => {
+            e.preventDefault();
+            const dur = kpreset.value === 'lifetime' ? null : (kpreset.value === 'custom' ? Number(kd.value || 86400) : Number(kpreset.value));
+            await api('/api/admin/keys', { method: 'POST', body: JSON.stringify({ product_id: Number(kp.value), count: Number(kc.value), duration_seconds: dur }) });
+            notify('Clé(s) générée(s) avec succès.');
+            showTab('keys');
+          };
+        } else if (name === 'products') {
+          const { products } = await api('/api/admin/products');
+          window.__allProducts = products;
+          panel.innerHTML = `
+            <div class="mz-card">
+              <h3 style="margin:0 0 12px;">Nouveau produit</h3>
+              <form id="pf" class="mz-row" style="margin:0;">
+                <input id="ps" class="mz-input" placeholder="slug (ex: rust-pro)" required>
+                <input id="pn" class="mz-input" placeholder="Nom" required>
+                <input id="pc" class="mz-input" placeholder="Catégorie" value="General">
+                <button class="btn btn--primary btn-sm">Créer</button>
+              </form>
+            </div>
+            <div id="prodEditBox"></div>
+            <div style="overflow-x:auto;"><table><thead><tr><th>ID</th><th>Produit</th><th>Statut</th><th>Offres</th><th>Actions</th></tr></thead><tbody>
+              ${products.map(p => `<tr>
+                <td>#${p.id}</td>
+                <td><strong>${p.name}</strong><br><small style="color:#94a3b8;">${p.category}</small></td>
+                <td>
+                  <select class="mz-select" style="padding:4px 8px;font-size:12px;" onchange="act('/api/admin/products/${p.id}','PUT','products',{status:this.value})">
+                    ${['working','updating','risk','detected','offline','maintenance'].map(st => `<option value="${st}" ${p.status===st?'selected':''}>${st}</option>`).join('')}
+                  </select>
+                </td>
+                <td>${p.plans.map(pl => `${pl.label}: <strong>${(pl.price_cents/100).toFixed(2)}€</strong> <a href="#" onclick="act('/api/admin/plans/${pl.id}','DELETE','products');return false;" style="color:#f87171;">×</a>`).join(' | ') || '-'}</td>
+                <td>
+                  <button class="btn o-glass btn-sm" onclick="editProduct(${p.id})">Éditer</button>
+                  <button class="btn o-glass btn-sm" onclick="addPlan(${p.id})">+ Offre</button>
+                  <button class="btn o-glass btn-sm" onclick="act('/api/admin/products/${p.id}','PUT','products',{is_hidden:${p.is_hidden?0:1}})">${p.is_hidden ? 'Afficher' : 'Masquer'}</button>
+                  <button class="btn o-glass btn-sm" style="color:#f87171;" onclick="act('/api/admin/products/${p.id}','DELETE','products')">Suppr</button>
+                </td>
+              </tr>`).join('')}
+            </tbody></table></div>`;
+          pf.onsubmit = async (e) => {
+            e.preventDefault();
+            await api('/api/admin/products', { method: 'POST', body: JSON.stringify({ slug: ps.value, name: pn.value, category: pc.value }) });
+            showTab('products');
+          };
+        } else if (name === 'categories') {
+          const { categories } = await api('/api/admin/categories');
+          window.__cats = categories;
+          panel.innerHTML = `
+            <div class="mz-card">
+              <h3 style="margin:0 0 12px;">Nouvelle catégorie (ou custom)</h3>
+              <form id="catf" class="mz-row" style="margin:0;">
+                <input id="cats" class="mz-input" placeholder="slug (ex: valorant)" required>
+                <input id="catn" class="mz-input" placeholder="Nom (ex: Valorant)" required>
+                <input id="catd" class="mz-input" placeholder="Description" style="flex:1;">
+                <input id="cato" class="mz-input" type="number" value="0" placeholder="Ordre" style="width:80px;">
+                <button class="btn btn--primary btn-sm">Créer</button>
+              </form>
+            </div>
+            <div id="catEditBox"></div>
+            <table><thead><tr><th>Ordre</th><th>Nom</th><th>Slug</th><th>Description</th><th>Statut</th><th>Actions</th></tr></thead><tbody>
+              ${categories.map(c => `<tr>
+                <td>${c.sort_order ?? 0}</td>
+                <td><strong>${c.name}</strong></td>
+                <td><code>${c.slug}</code></td>
+                <td><small style="color:#94a3b8;">${c.description || '-'}</small></td>
+                <td><span class="badge ${c.is_hidden?'b-warn':'b-ok'}">${c.is_hidden?'Masquée':'Visible'}</span></td>
+                <td>
+                  <button class="btn o-glass btn-sm" onclick="editCategory(${c.id})">Éditer</button>
+                  <button class="btn o-glass btn-sm" onclick="act('/api/admin/categories/${c.id}','PUT','categories',{is_hidden:${c.is_hidden?0:1}})">${c.is_hidden?'Afficher':'Masquer'}</button>
+                  <button class="btn o-glass btn-sm" style="color:#f87171;" onclick="act('/api/admin/categories/${c.id}','DELETE','categories')">Suppr</button>
+                </td>
+              </tr>`).join('') || '<tr><td colspan="6">Aucune catégorie.</td></tr>'}
+            </tbody></table>`;
+          catf.onsubmit = async (e) => {
+            e.preventDefault();
+            await api('/api/admin/categories', { method: 'POST', body: JSON.stringify({ slug: cats.value, name: catn.value, description: catd.value, sort_order: Number(cato.value || 0) }) });
+            showTab('categories');
+          };
+        } else if (name === 'versions') {
+          const [{ versions }, { products }] = await Promise.all([api('/api/admin/versions'), api('/api/admin/products')]);
+          panel.innerHTML = `
+            <div class="mz-card">
+              <h3 style="margin:0 0 12px;">Publier une version</h3>
+              <form id="vf" class="mz-row" style="margin:0;">
+                <select id="vp" class="mz-select">${products.map(p => `<option value="${p.id}">${p.name}</option>`).join('')}</select>
+                <input id="vv" class="mz-input" placeholder="v1.0.0" required style="width:120px;">
+                <input id="vc" class="mz-input" placeholder="Changelog" style="flex:1;">
+                <button class="btn btn--primary btn-sm">Publier</button>
+              </form>
+            </div>
+            <table><thead><tr><th>Produit</th><th>Version</th><th>Changelog</th><th>Date</th></tr></thead><tbody>
+              ${versions.map(v => `<tr><td>${v.product_name}</td><td><strong>${v.version}</strong></td><td>${v.changelog || '-'}</td><td>${v.created_at}</td></tr>`).join('') || '<tr><td colspan="4">Aucune version.</td></tr>'}
+            </tbody></table>`;
+          vf.onsubmit = async (e) => {
+            e.preventDefault();
+            await api('/api/admin/versions', { method: 'POST', body: JSON.stringify({ product_id: Number(vp.value), version: vv.value, changelog: vc.value }) });
+            showTab('versions');
+          };
+        } else if (name === 'files') {
+          const [{ files }, { loader_download_url }] = await Promise.all([api('/api/admin/files'), api('/api/admin/settings/loader-url')]);
+          panel.innerHTML = `
+            <div class="mz-card">
+              <h3 style="margin:0 0 12px;">Lien de téléchargement Loader (Dashboard Client)</h3>
+              <form id="lf" class="mz-row" style="margin:0;">
+                <input id="lurl" class="mz-input" value="${loader_download_url}" style="flex:1;" required>
+                <button class="btn btn--primary btn-sm">Enregistrer le lien</button>
+              </form>
+            </div>
+            <div class="mz-card">
+              <h3 style="margin:0 0 12px;">Upload .zip (stockage hors public)</h3>
+              <form id="uf" class="mz-row" style="margin:0;">
+                <input id="fn" class="mz-input" placeholder="loader.zip" required>
+                <input id="ff" class="mz-input" type="file" accept=".zip" required>
+                <button class="btn btn--primary btn-sm">Uploader</button>
+              </form>
+            </div>
+            <table><thead><tr><th>Lien stable</th><th>Taille</th><th>SHA-256</th><th>Action</th></tr></thead><tbody>
+              ${files.map(f => `<tr><td><code>/${f.logical_name}</code></td><td>${(f.size_bytes/1024).toFixed(1)} KB</td><td><code>${f.sha256.slice(0,16)}...</code></td><td><button class="btn o-glass btn-sm" style="color:#f87171;" onclick="act('/api/admin/files/${f.id}','DELETE','files')">Suppr</button></td></tr>`).join('') || '<tr><td colspan="4">Aucun fichier.</td></tr>'}
+            </tbody></table>`;
+          lf.onsubmit = async (e) => {
+            e.preventDefault();
+            await api('/api/admin/settings/loader-url', { method: 'PUT', body: JSON.stringify({ loader_download_url: lurl.value }) });
+            notify('Lien de téléchargement du loader mis à jour.');
+          };
+          uf.onsubmit = async (e) => {
+            e.preventDefault();
+            const fd = new FormData();
+            fd.append('logical_name', fn.value);
+            fd.append('file', ff.files[0]);
+            await api('/api/admin/files/upload', { method: 'POST', body: fd });
+            showTab('files');
+          };
+        } else if (name === 'resellers') {
+          const [{ resellers }, { products }] = await Promise.all([api('/api/admin/resellers'), api('/api/admin/products')]);
+          window.__resellers = resellers;
+          window.__allProducts = products;
+          panel.innerHTML = `
+            <div class="mz-card">
+              <h3 style="margin:0 0 12px;">Créer un Reseller</h3>
+              <form id="rf" class="mz-row" style="margin:0;">
+                <input id="ru" class="mz-input" placeholder="Username" required>
+                <input id="rp" class="mz-input" type="password" placeholder="Mot de passe" required>
+                <input id="rcr" class="mz-input" type="number" value="5000" placeholder="Crédit (centimes)" style="width:140px;">
+                <input id="rq" class="mz-input" type="number" value="20" placeholder="Quota" style="width:95px;">
+                <button class="btn btn--primary btn-sm">Créer</button>
+              </form>
+            </div>
+            <div id="resEditBox"></div>
+            <table><thead><tr><th>ID Reseller</th><th>Username</th><th>Crédit</th><th>Clés</th><th>Expiration</th><th>Statut</th><th>Actions</th></tr></thead><tbody>
+              ${resellers.map(r => `<tr>
+                <td><code>${r.reseller_code}</code></td>
+                <td><strong>${r.username}</strong></td>
+                <td>${(r.credit_balance/100).toFixed(2)} €</td>
+                <td>${r.keys_used}/${r.key_quota || '∞'}</td>
+                <td>${r.panel_expires_at ? new Date(r.panel_expires_at).toLocaleDateString('fr-FR') : 'Lifetime'}</td>
+                <td><span class="badge ${r.is_suspended?'b-bad':'b-ok'}">${r.is_suspended?'Suspendu':'Actif'}</span></td>
+                <td>
+                  <button class="btn o-glass btn-sm" onclick="editReseller(${r.id})">Éditer</button>
+                  <button class="btn o-glass btn-sm" onclick="genResellerPwd(${r.id})">New Password</button>
+                  <button class="btn o-glass btn-sm" onclick="act('/api/admin/resellers/${r.id}','PUT','resellers',{is_suspended:${r.is_suspended?0:1}})">${r.is_suspended?'Réactiver':'Suspendre'}</button>
+                </td>
+              </tr>`).join('') || '<tr><td colspan="7">Aucun reseller.</td></tr>'}
+            </tbody></table>`;
+          rf.onsubmit = async (e) => {
+            e.preventDefault();
+            await api('/api/admin/resellers', { method: 'POST', body: JSON.stringify({ username: ru.value, password: rp.value, credit_balance: Number(rcr.value || 0), key_quota: Number(rq.value) }) });
+            showTab('resellers');
+          };
+        } else if (name === 'coupons') {
+          const { coupons } = await api('/api/admin/coupons');
+          panel.innerHTML = `
+            <div class="mz-card">
+              <h3 style="margin:0 0 12px;">Nouveau coupon</h3>
+              <form id="cf" class="mz-row" style="margin:0;">
+                <input id="cc" class="mz-input" placeholder="EX: MIZAK20" required>
+                <select id="ct" class="mz-select"><option value="percent">% Pourcentage</option><option value="fixed">€ Fixe (centimes)</option></select>
+                <input id="cv" class="mz-input" type="number" min="1" value="20" style="width:90px" required>
+                <input id="cm" class="mz-input" type="number" min="1" placeholder="Max utilisations" style="width:140px">
+                <button class="btn btn--primary btn-sm">Créer</button>
+              </form>
+            </div>
+            <table><thead><tr><th>Code</th><th>Réduction</th><th>Utilisations</th><th>Statut</th><th>Action</th></tr></thead><tbody>
+              ${coupons.map(c => `<tr><td><code>${c.code}</code></td><td>${c.discount_type==='percent'?c.discount_value+'%':(c.discount_value/100).toFixed(2)+'€'}</td><td>${c.uses_count}/${c.max_uses||'∞'}</td><td><span class="badge ${c.is_active?'b-ok':'b-bad'}">${c.is_active?'Actif':'Inactif'}</span></td><td><button class="btn o-glass btn-sm" style="color:#f87171;" onclick="act('/api/admin/coupons/${c.id}','DELETE','coupons')">Suppr</button></td></tr>`).join('') || '<tr><td colspan="5">Aucun coupon.</td></tr>'}
+            </tbody></table>`;
+          cf.onsubmit = async (e) => {
+            e.preventDefault();
+            await api('/api/admin/coupons', { method: 'POST', body: JSON.stringify({ code: cc.value, discount_type: ct.value, discount_value: Number(cv.value), max_uses: cm.value ? Number(cm.value) : null }) });
+            showTab('coupons');
+          };
+        } else if (name === 'orders') {
+          const { orders } = await api('/api/admin/orders');
+          panel.innerHTML = `<div style="overflow-x:auto;"><table><thead><tr><th>#</th><th>Client</th><th>Produit</th><th>Montant</th><th>Moyen / TXID</th><th>Clé</th><th>Statut</th></tr></thead><tbody>
+            ${orders.map(o => `<tr>
+              <td>#${o.id}</td>
+              <td><strong>${o.username}</strong></td>
+              <td>${o.product_name}<br><small style="color:#94a3b8;">${o.plan_label}</small></td>
+              <td>${(o.amount_cents/100).toFixed(2)} €</td>
+              <td>${o.provider}${o.provider_ref ? `<br><small style="color:#38bdf8;"><code>${o.provider_ref}</code></small>` : ''}</td>
+              <td><code>${o.key_value || '-'}</code></td>
+              <td>
+                <select class="mz-select" style="padding:4px 8px;font-size:12px;" onchange="act('/api/admin/orders/${o.id}','PUT','orders',{status:this.value})">
+                  ${['pending','paid','cancelled','refunded'].map(st => `<option value="${st}" ${o.status===st?'selected':''}>${st}</option>`).join('')}
+                </select>
+              </td>
+            </tr>`).join('') || '<tr><td colspan="7">Aucune commande.</td></tr>'}
+          </tbody></table></div>`;
+        } else if (name === 'cms') {
+          const { config } = await api('/api/admin/site-config');
+          panel.innerHTML = `
+            <h3 style="margin:0 0 10px;">Personnalisation globale du site (CMS)</h3>
+            <p style="color:#94a3b8;font-size:13px;margin:0 0 16px;">Modifie les textes, la barre promo, le lien Discord ou ajoute du CSS personnalisé en direct sur tout le site.</p>
+            <form id="cmsf">
+              <div class="mz-row"><input id="cbrand" class="mz-input" placeholder="Nom du site (ex: Mizak Service)" value="${config.cms_brand_name || ''}" style="flex:1;"><input id="cdisc" class="mz-input" placeholder="Lien Discord (ex: https://discord.gg/mizak)" value="${config.cms_discord_url || ''}" style="flex:1;"></div>
+              <div class="mz-row"><input id="cppme" class="mz-input" placeholder="Lien PayPal.me F&F (ex: https://paypal.me/tonpseudo)" value="${config.cms_paypal_me || ''}" style="flex:1;"></div>
+              <div class="mz-row"><input id="cpt" class="mz-input" placeholder="Titre barre promo (ex: Christmas Sale)" value="${config.cms_promo_title || ''}" style="flex:1;"><input id="cpb" class="mz-input" placeholder="Badge promo (ex: -20%)" value="${config.cms_promo_badge || ''}" style="width:140px;"><input id="cptxt" class="mz-input" placeholder="Texte promo" value="${config.cms_promo_text || ''}" style="flex:1;"></div>
+              <div class="mz-row"><input id="cht" class="mz-input" placeholder="Titre Hero (ex: Mizak Service)" value="${config.cms_hero_title || ''}" style="flex:1;"><input id="chs" class="mz-input" placeholder="Sous-titre Hero" value="${config.cms_hero_sub || ''}" style="flex:1;"></div>
+              <textarea id="ccss" class="mz-input" rows="4" placeholder="CSS personnalisé (optionnel)..." style="width:100%;margin-bottom:12px;">${config.cms_custom_css || ''}</textarea>
+              <button class="btn btn--primary btn-sm">Enregistrer la configuration</button>
+            </form>`;
+          cmsf.onsubmit = async (e) => {
+            e.preventDefault();
+            await api('/api/admin/site-config', {
+              method: 'PUT',
+              body: JSON.stringify({
+                cms_brand_name: cbrand.value,
+                cms_discord_url: cdisc.value,
+                cms_paypal_me: cppme.value,
+                cms_promo_title: cpt.value,
+                cms_promo_badge: cpb.value,
+                cms_promo_text: cptxt.value,
+                cms_hero_title: cht.value,
+                cms_hero_sub: chs.value,
+                cms_custom_css: ccss.value,
+              }),
+            });
+            notify('Personnalisation enregistrée et appliquée sur tout le site !');
+          };
+        } else if (name === 'themes') {
+          const [{ active, themes }, maint] = await Promise.all([api('/api/theme'), api('/api/admin/maintenance')]);
+          panel.innerHTML = `
+            <div class="mz-card">
+              <h3 style="margin:0 0 10px;">Mode Maintenance</h3>
+              <form id="mf" class="mz-row" style="margin:0;">
+                <select id="men" class="mz-select"><option value="0" ${!maint.enabled?'selected':''}>Site Ouvert</option><option value="1" ${maint.enabled?'selected':''}>Maintenance Active</option></select>
+                <input id="mmsg" class="mz-input" value="${maint.message || ''}" placeholder="Message de maintenance..." style="flex:1;">
+                <button class="btn btn--primary btn-sm">Enregistrer</button>
+                <a href="/?preview_maintenance=1" target="_blank" class="btn o-glass btn-sm">Prévisualiser</a>
+              </form>
+            </div>
+            <h3 style="margin:0 0 8px;">Thème actif du site</h3>
+            <p style="color:#94a3b8;font-size:13px;margin:0 0 16px;">Clique sur un thème pour l’appliquer en direct sur tout le site.</p>
+            <div class="mz-row">${themes.map(t => `<button class="btn ${t.id===active?'btn--primary':'o-glass'}" onclick="setTheme('${t.id}')">${t.name}${t.id===active?' ✓':''}</button>`).join('')}</div>`;
+          mf.onsubmit = async (e) => {
+            e.preventDefault();
+            await api('/api/admin/maintenance', { method: 'PUT', body: JSON.stringify({ enabled: men.value === '1', message: mmsg.value }) });
+            notify(men.value === '1' ? 'Mode maintenance activé.' : 'Site réouvert.');
+          };
+        } else if (name === 'logs') {
+          const lt = window.__logType || 'all';
+          const lq = window.__logQ || '';
+          const { logs } = await api(`/api/admin/logs?type=${encodeURIComponent(lt)}&q=${encodeURIComponent(lq)}`);
+          panel.innerHTML = `
+            <div class="mz-row">
+              ${['all','loader','auth','admin','reseller','payment','client'].map(t => `<button class="btn ${lt===t?'btn--primary':'o-glass'} btn-sm" onclick="window.__logType='${t}';showTab('logs')">${t==='all'?'Tous':t}</button>`).join('')}
+              <input id="lq" class="mz-input" placeholder="Filtrer (user, IP, action...)" value="${lq}">
+              <button class="btn btn--primary btn-sm" onclick="window.__logQ=lq.value;showTab('logs')">Filtrer</button>
+            </div>
+            <div style="overflow-x:auto;"><table><thead><tr><th>Date</th><th>Acteur</th><th>Action</th><th>Cible</th><th>Détails</th><th>IP</th></tr></thead><tbody>${logs.map(l => `<tr><td>${l.created_at}</td><td>${l.actor_username||'-'}</td><td><code>${l.action}</code></td><td>${l.target_type||''} ${l.target_id||''}</td><td><small style="color:#94a3b8;">${l.metadata_json||'-'}</small></td><td>${l.ip||'-'}</td></tr>`).join('') || '<tr><td colspan="6">Aucun log.</td></tr>'}</tbody></table></div>`;
+        }
+      } catch (err) {
+        panel.innerHTML = `<p style="color:#f87171;">${err.message}. Connectez-vous en tant qu'admin sur <a href="/account/" style="color:#fff;">/account/</a>.</p>`;
+      }
+    }
+
+    async function userDetail(id) {
+      const { user, keys, login_history } = await api(`/api/admin/users/${id}`);
+      document.getElementById('panel').innerHTML = `
+        <button class="btn o-glass btn-sm" onclick="showTab('users')" style="margin-bottom:14px;">← Retour</button>
+        <div class="mz-card">
+          <h3 style="margin:0 0 8px;">${user.username} (#${user.id})</h3>
+          <p style="margin:0;color:#94a3b8;font-size:13px;">Email : ${user.email||'-'} | Discord ID : ${user.discord_id||'-'} | HWID : <code>${user.hwid||'-'}</code> | Dernière IP : ${user.last_ip||'-'}</p>
+        </div>
+        <div class="mz-card">
+          <h4 style="margin:0 0 10px;">Clés (${keys.length})</h4>
+          <table><thead><tr><th>Clé</th><th>Produit</th><th>Statut</th></tr></thead><tbody>${keys.map(k => `<tr><td><code>${k.key_value}</code></td><td>${k.product_name}</td><td>${k.status}</td></tr>`).join('') || '<tr><td colspan="3">Aucune clé.</td></tr>'}</tbody></table>
+        </div>
+        <div class="mz-card">
+          <h4 style="margin:0 0 10px;">Historique de connexion (${login_history.length})</h4>
+          <table><thead><tr><th>Date</th><th>Source</th><th>IP</th><th>HWID</th></tr></thead><tbody>${login_history.map(h => `<tr><td>${h.created_at}</td><td>${h.source}</td><td>${h.ip||'-'}</td><td><code>${h.hwid||'-'}</code></td></tr>`).join('') || '<tr><td colspan="4">Aucun historique.</td></tr>'}</tbody></table>
+        </div>`;
+    }
+    async function banUser(id, isBanned) {
+      const reason = isBanned ? prompt('Raison du ban (optionnel) :') : null;
+      await api(`/api/admin/users/${id}/ban`, { method: 'POST', body: JSON.stringify({ is_banned: isBanned, reason }) });
+      showTab('users');
+    }
+    async function resetUserPwd(id) {
+      const password = prompt('Nouveau mot de passe (min 8 caractères) :');
+      if (!password) return;
+      await api(`/api/admin/users/${id}/reset-password`, { method: 'POST', body: JSON.stringify({ password }) });
+      notify('Mot de passe utilisateur réinitialisé.');
+    }
+    function editCategory(id) {
+      const c = (window.__cats || []).find(x => x.id === id);
+      if (!c) return;
+      catEditBox.innerHTML = `
+        <div class="mz-card" style="border-color:rgba(56,189,248,0.45);">
+          <h3 style="margin:0 0 12px;">Modifier catégorie : ${c.name}</h3>
+          <form id="cef" class="mz-row" style="margin:0;">
+            <input id="cen" class="mz-input" value="${c.name}" placeholder="Nom" required>
+            <input id="ced" class="mz-input" value="${c.description || ''}" placeholder="Description" style="flex:1;">
+            <input id="ceo" class="mz-input" type="number" value="${c.sort_order ?? 0}" placeholder="Ordre" style="width:85px;">
+            <button class="btn btn--primary btn-sm">Enregistrer</button>
+            <button type="button" class="btn o-glass btn-sm" onclick="catEditBox.innerHTML=''">Annuler</button>
+          </form>
+        </div>`;
+      cef.onsubmit = async (e) => {
+        e.preventDefault();
+        await api(`/api/admin/categories/${id}`, {
+          method: 'PUT',
+          body: JSON.stringify({ name: cen.value, description: ced.value, sort_order: Number(ceo.value || 0) }),
+        });
+        notify('Catégorie mise à jour.');
+        showTab('categories');
+      };
+    }
+    function editProduct(id) {
+      const p = (window.__allProducts || []).find(x => x.id === id);
+      if (!p) return;
+      prodEditBox.innerHTML = `
+        <div class="mz-card" style="border-color:rgba(56,189,248,0.45);">
+          <h3 style="margin:0 0 12px;">Modifier ${p.name}</h3>
+          <form id="pef" class="mz-row" style="margin:0;">
+            <input id="pen" class="mz-input" value="${p.name}" placeholder="Nom" required>
+            <input id="pec" class="mz-input" value="${p.category || ''}" placeholder="Catégorie">
+            <input id="ped" class="mz-input" value="${p.description || ''}" placeholder="Description" style="flex:1;">
+            <input id="pei" class="mz-input" value="${p.image_url || ''}" placeholder="URL image">
+            <input id="pef_file" class="mz-input" type="file" accept=".png,.jpg,.jpeg,.webp,.gif" title="Ou uploader une image depuis ton PC">
+            <button class="btn btn--primary btn-sm">Enregistrer</button>
+            <button type="button" class="btn o-glass btn-sm" onclick="prodEditBox.innerHTML=''">Annuler</button>
+          </form>
+        </div>`;
+      pef.onsubmit = async (e) => {
+        e.preventDefault();
+        await api(`/api/admin/products/${id}`, {
+          method: 'PUT',
+          body: JSON.stringify({ name: pen.value, category: pec.value, description: ped.value, image_url: pei.value }),
+        });
+        if (pef_file.files && pef_file.files[0]) {
+          const fd = new FormData();
+          fd.append('image', pef_file.files[0]);
+          await api(`/api/admin/products/${id}/image`, { method: 'POST', body: fd });
+        }
+        notify('Produit et image mis à jour.');
+        showTab('products');
+      };
+    }
+    async function addPlan(productId) {
+      const label = prompt('Nom de l’offre (ex: 1 mois, Lifetime) :');
+      if (!label) return;
+      const days = prompt('Durée en jours (laisser vide pour Lifetime) :');
+      const euros = prompt('Prix en € (ex: 10) :');
+      if (euros === null) return;
+      await api(`/api/admin/products/${productId}/plans`, {
+        method: 'POST',
+        body: JSON.stringify({ label, duration_seconds: days ? Number(days) * 86400 : null, price_cents: Math.round(Number(euros) * 100) }),
+      });
+      showTab('products');
+    }
+    function editReseller(id) {
+      const r = (window.__resellers || []).find(x => x.id === id);
+      if (!r) return;
+      const box = document.getElementById('resEditBox');
+      box.innerHTML = `
+        <div class="mz-card" style="border-color:rgba(56,189,248,0.45);">
+          <h3 style="margin:0 0 12px;">Modifier ${r.username} (${r.reseller_code})</h3>
+          <form id="ref" class="mz-row" style="margin:0;">
+            <input id="rec" class="mz-input" type="number" value="${r.credit_balance}" title="Crédit (centimes)" placeholder="Crédit (centimes)">
+            <input id="req" class="mz-input" type="number" value="${r.key_quota}" title="Quota clés" placeholder="Quota">
+            <input id="rep" class="mz-input" type="password" placeholder="Nouveau mot de passe (optionnel)">
+            <select id="reexp" class="mz-select">
+              <option value="keep">Garder expiration</option>
+              <option value="lifetime">Lifetime</option>
+              <option value="7">+7 jours</option>
+              <option value="30">+30 jours</option>
+              <option value="365">+1 an</option>
+            </select>
+            <button class="btn btn--primary btn-sm">Enregistrer</button>
+            <button type="button" class="btn o-glass btn-sm" onclick="resEditBox.innerHTML=''">Annuler</button>
+          </form>
+          <div style="margin-top:10px;display:flex;gap:12px;flex-wrap:wrap;font-size:13px;">
+            ${(window.__allProducts || []).map(p => `<label><input type="checkbox" class="rpchk" value="${p.id}" ${(r.product_ids||[]).includes(p.id)?'checked':''}> ${p.name}</label>`).join('')}
+          </div>
+        </div>`;
+      ref.onsubmit = async (e) => {
+        e.preventDefault();
+        let panelExp;
+        if (reexp.value === 'lifetime') panelExp = null;
+        else if (reexp.value !== 'keep') panelExp = new Date(Date.now() + Number(reexp.value) * 86400000).toISOString();
+        const productIds = [...document.querySelectorAll('.rpchk:checked')].map(c => Number(c.value));
+        await api(`/api/admin/resellers/${id}`, {
+          method: 'PUT',
+          body: JSON.stringify({
+            credit_balance: Number(rec.value),
+            key_quota: Number(req.value),
+            ...(rep.value ? { password: rep.value } : {}),
+            ...(panelExp !== undefined ? { panel_expires_at: panelExp } : {}),
+            product_ids: productIds,
+          }),
+        });
+        notify(`Reseller ${r.username} mis à jour.`);
+        showTab('resellers');
+      };
+    }
+    async function genResellerPwd(id) {
+      const res = await api(`/api/admin/resellers/${id}`, { method: 'PUT', body: JSON.stringify({ generate_password: true }) });
+      notify(`Nouveau mot de passe généré : ${res.generated_password}`);
+    }
+    async function act(url, method = 'POST', tab = currentTab, body = null) {
+      await api(url, { method, ...(body ? { body: JSON.stringify(body) } : {}) });
+      showTab(tab);
+    }
+    async function compensateKeys(seconds) {
+      const r = await api('/api/admin/keys/compensate', { method: 'POST', body: JSON.stringify({ product_id: Number(kp.value), seconds }) });
+      notify(`Compensation appliquée sur ${r.affected} clé(s) active(s).`);
+      showTab('keys');
+    }
+    function exportTableCsv(filename) {
+      const rows = [...document.querySelectorAll('#panel table tr')].map(tr => [...tr.children].map(td => `"${td.innerText.replace(/"/g, '""')}"`).join(','));
+      const blob = new Blob([rows.join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = filename;
+      a.click();
+    }
+    async function setTheme(themeId) {
+      await api('/api/admin/theme', { method: 'PUT', body: JSON.stringify({ theme: themeId }) });
+      location.reload();
+    }
+
+    document.querySelectorAll('.nav-btn[data-tab]').forEach(b => b.onclick = () => showTab(b.dataset.tab));
+    showTab('users');
+  </script>
+</body>
+</html>
