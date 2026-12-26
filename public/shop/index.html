@@ -1,4 +1,4 @@
-	
+﻿	
 <!DOCTYPE html>
 <html lang="en-US" xmlns="http://www.w3.org/1999/xhtml" prefix="og: http://ogp.me/ns# fb: http://www.facebook.com/2008/fbml" >
 <head>
@@ -921,24 +921,24 @@ var TTL=3e5,P='r2k_xc_',CT='Content-Type: application/json; charset=UTF-8',pend=
 function has(){return /(?:^|;\s*)(?:woocommerce_items_in_cart|woocommerce_cart_hash)=/.test(d.cookie);}
 var seen=has();
 function hash(){var m=d.cookie.match(/(?:^|; )woocommerce_cart_hash=([^;]+)/);return m?m[1]:'';}
-/* la lecture du mini-panier par le thème (et elle seule) : ses données envoyées, sinon '' */
+/* la lecture du mini-panier par le thÃ¨me (et elle seule) : ses donnÃ©es envoyÃ©es, sinon '' */
 function isRead(o){try{if(!o||String(o.type||o.method||'').toUpperCase()!=='POST'||!/\/admin-ajax\.php(\?|$)/.test(String(o.url||''))){return '';}
 var a=o.data;if(typeof a!=='string'){a=$.param(a||{});}
 return(/(^|&)action=etheme_elementor_menu_cart_fragments(&|$)/.test(a)&&/(^|&)nonce_type=cart(&|$)/.test(a)&&/(^|&)is_editor=false(&|$)/.test(a))?a:'';}catch(e){return '';}}
 function key(a){var h=hash();return h?P+h+'_'+(a.match(/templates%5B%5D=\d+/g)||[]).join('').replace(/templates%5B%5D=/g,'.'):'';}
 function read(k){try{var s=JSON.parse(sessionStorage.getItem(k)||'null');if(s&&typeof s.b==='string'&&s.t&&(new Date()).getTime()-s.t<TTL){return s.b;}}catch(e){}return null;}
 function local(b,x){var dead=0;x.r2kSp4=1;return{send:function(h,done){setTimeout(function(){if(!dead){done(200,'OK',{text:b},CT);}},0);},abort:function(){dead=1;}};}
-/* le panier a bougé dans cette page (ajout, retrait, quantité, coupon…) : plus aucune réponse « panier vide » locale */
+/* le panier a bougÃ© dans cette page (ajout, retrait, quantitÃ©, couponâ€¦) : plus aucune rÃ©ponse Â« panier vide Â» locale */
 $(d).on('adding_to_cart added_to_cart removed_from_cart updated_wc_div updated_cart_totals',function(){dirty=1;});
 $(d).ajaxSend(function(ev,x,o){try{if(o&&String(o.type||'').toUpperCase()==='POST'&&!isRead(o)&&!/wc-ajax=get_refreshed_fragments/.test(String(o.url||''))){dirty=1;}}catch(e){}});
 $.ajaxTransport('+*',function(o,oo,x){var a=isRead(o);if(!a){return;}
 if(has()){seen=1;}
-/* a) aucun panier depuis l'ouverture de la page : elle montre déjà le mini-panier vide, rien à demander au serveur */
+/* a) aucun panier depuis l'ouverture de la page : elle montre dÃ©jÃ  le mini-panier vide, rien Ã  demander au serveur */
 if(!seen&&!dirty){return local('{"fragments":{}}',x);}
 var k=key(a);if(!k){return;}
-/* b) même panier, même page : réponse gardée */
+/* b) mÃªme panier, mÃªme page : rÃ©ponse gardÃ©e */
 var b=read(k);if(b!==null){return local(b,x);}
-/* c) la même lecture est déjà en route (deux widgets panier dans la page) : on attend sa réponse */
+/* c) la mÃªme lecture est dÃ©jÃ  en route (deux widgets panier dans la page) : on attend sa rÃ©ponse */
 var now=(new Date()).getTime();
 if(pend[k]&&now-pend[k].t<12000){var q=pend[k],me=null;x.r2kSp4=1;return{send:function(h,done){me=done;q.push(done);},abort:function(){var i=q.indexOf(me);if(i>-1){q.splice(i,1);}}};}
 pend[k]=[];pend[k].t=now;x.r2kKey=k;});
@@ -1020,10 +1020,10 @@ document.addEventListener('DOMContentLoaded', function () {
 /* Supprimer le fond gris des cartes produit */
 .etheme-product-grid-item {
     background-color: transparent !important;
-    box-shadow: none !important; /* optionnel, si tu veux virer l’ombre aussi */
+    box-shadow: none !important; /* optionnel, si tu veux virer lâ€™ombre aussi */
 }
 
-/* Décaler le titre du produit */
+/* DÃ©caler le titre du produit */
 .woocommerce-loop-product__title {
     margin-top: 12px;  /* espace au-dessus */
     margin-bottom: 8px; /* espace en dessous */
@@ -1047,7 +1047,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
 
 /* ================================================
-   PAGE MERCI (Order Received) — STYLES COMPLÉTS
+   PAGE MERCI (Order Received) â€” STYLES COMPLÃ‰TS
    ================================================ */
 body.woocommerce-order-received {
 
@@ -1105,7 +1105,7 @@ body.woocommerce-order-received {
     font-weight: 700 !important;
   }
 
-  /* --------- Lien privacy — masqué ici uniquement --------- */
+  /* --------- Lien privacy â€” masquÃ© ici uniquement --------- */
   .woocommerce-privacy-policy-link {
     display: none !important;
     visibility: hidden !important;
@@ -1232,7 +1232,7 @@ body.woocommerce-order-received {
   table.shop_table:not(.order_details) td .lmfwc-myaccount-license-key a { color:#83FCE8; text-decoration:none; font-weight:500; transition:color .2s ease; }
   table.shop_table:not(.order_details) td .lmfwc-myaccount-license-key a:hover { color:#fc434a; text-decoration:underline; }
 
-  /* --------- Bloc Billing Address (séparé) --------- */
+  /* --------- Bloc Billing Address (sÃ©parÃ©) --------- */
   .woocommerce-customer-details {
     background: linear-gradient(145deg, #150d0d, #1d1213);
     border: 1px solid rgba(255,255,255,0.05);
@@ -1297,7 +1297,7 @@ body.woocommerce-order-received {
 
 
 /* =====================================================
-   PAGE ORDER PAY – STYLE COMPLET (SCOPE SAFE)
+   PAGE ORDER PAY â€“ STYLE COMPLET (SCOPE SAFE)
    URL : /checkout/order-pay/*
    ===================================================== */
 
@@ -1376,7 +1376,7 @@ body.woocommerce-order-pay .woocommerce ul.order_details li.date {
   grid-column: 2;
 }
 
-/* TOTAL – plus large mais pas full */
+/* TOTAL â€“ plus large mais pas full */
 body.woocommerce-order-pay .woocommerce ul.order_details li.total {
   grid-column: 1;
   border: 1px solid rgba(233,22,31,.35);
@@ -1466,7 +1466,7 @@ body.woocommerce-checkout .select2-container--default .select2-results__option {
 
 
 
-/* Centrer uniquement le bloc étoiles + nombre sous le prix */
+/* Centrer uniquement le bloc Ã©toiles + nombre sous le prix */
 .content-product .product-details > .r2k-rating-summary--loop {
     display: flex !important;
     justify-content: center !important;
@@ -1496,7 +1496,7 @@ body.woocommerce-checkout .select2-container--default .select2-results__option {
     margin-left: 6px !important;
 }
 
-/* Cache le doublon éventuel dans le bloc variation preview */
+/* Cache le doublon Ã©ventuel dans le bloc variation preview */
 .content-product .st-swatch-preview-wrap > .r2k-rating-summary--loop {
     display: none !important;
 }
@@ -1511,7 +1511,7 @@ body.woocommerce-checkout .select2-container--default .select2-results__option {
 
 
 /* =====================================================
-   MY ACCOUNT > ORDERS — REDESIGN PROPRE
+   MY ACCOUNT > ORDERS â€” REDESIGN PROPRE
    Scope safe : n'affecte que la page compte / commandes
    ===================================================== */
 
@@ -2017,7 +2017,7 @@ body.woocommerce-checkout .select2-container--default .select2-results__option {
 
 
 /* =====================================================
-   FIX LAYOUT MY ACCOUNT : menu à gauche / contenu à droite
+   FIX LAYOUT MY ACCOUNT : menu Ã  gauche / contenu Ã  droite
    ===================================================== */
 
 .woocommerce-account .woocommerce {
@@ -2044,7 +2044,7 @@ body.woocommerce-checkout .select2-container--default .select2-results__option {
   margin: 0 !important;
 }
 
-/* sécurise la largeur du tableau */
+/* sÃ©curise la largeur du tableau */
 .woocommerce-account .woocommerce-MyAccount-orders {
   width: 100% !important;
   table-layout: fixed;
@@ -2448,7 +2448,7 @@ body.woocommerce-view-order .woocommerce-customer-details--email {
 
 
 /* =====================================================
-   MY ACCOUNT LOGIN / REGISTER — STYLE PRO
+   MY ACCOUNT LOGIN / REGISTER â€” STYLE PRO
    ===================================================== */
 
 .woocommerce-account #customer_login {
@@ -2660,7 +2660,7 @@ body.woocommerce-view-order .woocommerce-customer-details--email {
     color: #fc434c;
 }
 
-/* Animation légère */
+/* Animation lÃ©gÃ¨re */
 .woocommerce-account #customer_login > .u-column1,
 .woocommerce-account #customer_login > .u-column2 {
     transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
@@ -2725,7 +2725,7 @@ body.woocommerce-view-order .woocommerce-customer-details--email {
 
 
 /* =====================================================
-   LOST PASSWORD — STYLE PRO
+   LOST PASSWORD â€” STYLE PRO
    ===================================================== */
 
 .woocommerce-account .lost_reset_password {
@@ -2931,7 +2931,7 @@ body.woocommerce-view-order .woocommerce-customer-details--email {
 
 
 /* =====================================================
-   AFFILIATE PAGE — CLEAN PREMIUM FULL WIDTH
+   AFFILIATE PAGE â€” CLEAN PREMIUM FULL WIDTH
    ===================================================== */
 
 /* Wrapper principal */
@@ -3199,7 +3199,7 @@ body.woocommerce-view-order .woocommerce-customer-details--email {
     color: #fd646a !important;
 }
 
-/* Boutons — même style partout */
+/* Boutons â€” mÃªme style partout */
 .wcusage-login-form-col .button,
 .wcusage-login-form-col .woocommerce-button,
 #wcu-register-button,
@@ -3236,7 +3236,7 @@ body.woocommerce-view-order .woocommerce-customer-details--email {
     color: #fc434b !important;
 }
 
-/* on masque les vieux éléments parasites */
+/* on masque les vieux Ã©lÃ©ments parasites */
 .wcu-user-coupon-title,
 .wcu-user-coupon-linebreak,
 .wcutab,
@@ -3389,7 +3389,7 @@ ins .woocommerce-Price-currencySymbol {
 </style>
 <style id="r2k-bugfixes-css">body.etheme-elementor-off-canvas--shown .r2k-sp{display:none!important}html.r2k-buyzone .r2k-sp,html.r2k-buyzone #back-top,html.r2k-buyzone .back-top{opacity:0!important;pointer-events:none!important}body.postid-6557 form.cart .single_add_to_cart_button,body.postid-6557 form.cart .r2k-buy-now,body.postid-6557 form.cart .quantity{display:none!important}.woocommerce-cart :is(button,input)[name="apply_coupon"]{color:#fff!important;-webkit-text-fill-color:#fff!important}</style>
     <style>
-        /* Désactive complètement l'image secondaire au hover */
+        /* DÃ©sactive complÃ¨tement l'image secondaire au hover */
         .woocommerce ul.products li.product .product-content-image .image-swap,
         .woocommerce .related li.product .product-content-image .image-swap,
         .woocommerce .upsells li.product .product-content-image .image-swap,
@@ -3413,7 +3413,7 @@ ins .woocommerce-Price-currencySymbol {
             transition: none !important;
         }
 
-        /* Même au survol, on ne change rien */
+        /* MÃªme au survol, on ne change rien */
         .woocommerce ul.products li.product:hover .product-content-image > img,
         .woocommerce .related li.product:hover .product-content-image > img,
         .woocommerce .upsells li.product:hover .product-content-image > img,
@@ -3424,7 +3424,7 @@ ins .woocommerce-Price-currencySymbol {
             transform: none !important;
         }
 
-        /* Désactive aussi le petit zoom/back zoom XStore */
+        /* DÃ©sactive aussi le petit zoom/back zoom XStore */
         .woocommerce ul.products li.product .product-image-wrapper,
         .woocommerce .related li.product .product-image-wrapper,
         .woocommerce .upsells li.product .product-image-wrapper,
@@ -3499,7 +3499,7 @@ ins .woocommerce-Price-currencySymbol {
                                                 <div class="etheme-elementor-off-canvas_content">
                                     <div class="etheme-elementor-mobile-menu-element etheme-elementor-mobile-menu-logo elementor-repeater-item-873db8a text-center">
                                         <a href="/">
-                    <img src="https://r2kshop.com/wp-content/uploads/2024/12/telecharger-7.png" title="télécharger (7)" alt="télécharger (7)" loading="lazy" />                </a>
+                    <img src="https://r2kshop.com/wp-content/uploads/2024/12/telecharger-7.png" title="tÃ©lÃ©charger (7)" alt="tÃ©lÃ©charger (7)" loading="lazy" />                </a>
                     </div>
                 <div class="etheme-elementor-mobile-menu-element etheme-elementor-mobile-menu-wp_menu elementor-repeater-item-b7bdc87">
         <ul id="menu-1-" class="etheme-elementor-nav-menu vertical"><li id="menu-item-2016" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-home menu-item-2016 item-level-0 item-design-dropdown columns-2"><a href="/" class="item-link etheme-elementor-nav-menu-item etheme-elementor-nav-menu-item-parent"><span class="elementor-item">Home</span></a></li>
@@ -3907,201 +3907,7 @@ ins .woocommerce-Price-currencySymbol {
 												
 													<div class="row products products-loop products-grid with-ajax products-hover-shadow row-count-4" data-row-count="4">
 
-	<div class="et-loader product-ajax"><svg class="loader-circular" viewBox="25 25 50 50" width="30" height="30"><circle class="loader-path" cx="50" cy="50" r="20" fill="none" stroke-width="2" stroke-miterlimit="10"></circle></svg></div>    <div class="ajax-content clearfix">
-    <div class="category-grid col-xs-12 col-sm-3 columns-4 text-color-white valign-bottom style-classic content-under product-category product"		>
-		<a aria-label="Visit product category FiveM" href="/product-category/fivem/"><img src="https://r2kshop.com/wp-content/uploads/r2k-noel/img/2025/01/RK2_FiveM-600x600.png.webp?v=4" alt="FiveM" width="600" height="600" srcset="https://r2kshop.com/wp-content/uploads/r2k-noel/img/2025/01/RK2_FiveM-600x600.png.webp?v=4 600w, https://r2kshop.com/wp-content/uploads/r2k-noel/img/2025/01/RK2_FiveM-100x100.png.webp?v=4 100w, https://r2kshop.com/wp-content/uploads/r2k-noel/img/2025/01/RK2_FiveM-300x300.png.webp?v=4 300w, https://r2kshop.com/wp-content/uploads/r2k-noel/img/2025/01/RK2_FiveM-150x150.png.webp?v=4 150w, https://r2kshop.com/wp-content/uploads/r2k-noel/img/2025/01/RK2_FiveM-768x768.png.webp?v=4 768w, https://r2kshop.com/wp-content/uploads/2025/01/RK2_FiveM-1x1.png 1w, https://r2kshop.com/wp-content/uploads/2025/01/RK2_FiveM-10x10.png 10w, https://r2kshop.com/wp-content/uploads/r2k-noel/img/2025/01/RK2_FiveM.png.webp?v=4 1000w" sizes="(max-width: 767px) 50vw, (max-width: 1399px) 25vw, 340px" /></a>
-        <div class="categories-mask text-center text-uppercase">
-							<a aria-label="Visit product category FiveM" href="/product-category/fivem/">                        <h4>FiveM</h4>
-                    </a>							<a aria-label="Visit product category FiveM" href="/product-category/fivem/"> <mark class="count">21 products</mark></a>			        </div>
-		
-		    
-    
-    </div>
-
-    <div class="category-grid col-xs-12 col-sm-3 columns-4 text-color-white valign-bottom style-classic content-under product-category product last"		>
-		<a aria-label="Visit product category CS2" href="/product-category/cs2/"><img src="https://r2kshop.com/wp-content/uploads/r2k-noel/img/2025/02/BK2_cs2-600x600.png.webp?v=4" alt="CS2" width="600" height="600" srcset="https://r2kshop.com/wp-content/uploads/r2k-noel/img/2025/02/BK2_cs2-600x600.png.webp?v=4 600w, https://r2kshop.com/wp-content/uploads/r2k-noel/img/2025/02/BK2_cs2-100x100.png.webp?v=4 100w, https://r2kshop.com/wp-content/uploads/r2k-noel/img/2025/02/BK2_cs2-300x300.png.webp?v=4 300w, https://r2kshop.com/wp-content/uploads/r2k-noel/img/2025/02/BK2_cs2-150x150.png.webp?v=4 150w, https://r2kshop.com/wp-content/uploads/r2k-noel/img/2025/02/BK2_cs2-768x768.png.webp?v=4 768w, https://r2kshop.com/wp-content/uploads/2025/02/BK2_cs2-1x1.png 1w, https://r2kshop.com/wp-content/uploads/2025/02/BK2_cs2-10x10.png 10w, https://r2kshop.com/wp-content/uploads/r2k-noel/img/2025/02/BK2_cs2.png.webp?v=4 1000w" sizes="(max-width: 767px) 50vw, (max-width: 1399px) 25vw, 340px" /></a>
-        <div class="categories-mask text-center text-uppercase">
-							<a aria-label="Visit product category CS2" href="/product-category/cs2/">                        <h4>CS2</h4>
-                    </a>							<a aria-label="Visit product category CS2" href="/product-category/cs2/"> <mark class="count">7 products</mark></a>			        </div>
-		
-		    
-    
-    </div>
-
-    <div class="category-grid col-xs-12 col-sm-3 columns-4 text-color-white valign-bottom style-classic content-under product-category product"		>
-		<a aria-label="Visit product category Fortnite" href="/product-category/fortnite/"><img src="https://r2kshop.com/wp-content/uploads/r2k-noel/img/2025/01/RK2_Fortnite-600x600.png.webp?v=4" alt="Fortnite" width="600" height="600" srcset="https://r2kshop.com/wp-content/uploads/r2k-noel/img/2025/01/RK2_Fortnite-600x600.png.webp?v=4 600w, https://r2kshop.com/wp-content/uploads/r2k-noel/img/2025/01/RK2_Fortnite-100x100.png.webp?v=4 100w, https://r2kshop.com/wp-content/uploads/r2k-noel/img/2025/01/RK2_Fortnite-300x300.png.webp?v=4 300w, https://r2kshop.com/wp-content/uploads/r2k-noel/img/2025/01/RK2_Fortnite-150x150.png.webp?v=4 150w, https://r2kshop.com/wp-content/uploads/r2k-noel/img/2025/01/RK2_Fortnite-768x768.png.webp?v=4 768w, https://r2kshop.com/wp-content/uploads/2025/01/RK2_Fortnite-1x1.png 1w, https://r2kshop.com/wp-content/uploads/2025/01/RK2_Fortnite-10x10.png 10w, https://r2kshop.com/wp-content/uploads/r2k-noel/img/2025/01/RK2_Fortnite.png.webp?v=4 1000w" sizes="(max-width: 767px) 50vw, (max-width: 1399px) 25vw, 340px" /></a>
-        <div class="categories-mask text-center text-uppercase">
-							<a aria-label="Visit product category Fortnite" href="/product-category/fortnite/">                        <h4>Fortnite</h4>
-                    </a>							<a aria-label="Visit product category Fortnite" href="/product-category/fortnite/"> <mark class="count">4 products</mark></a>			        </div>
-		
-		    
-    
-    </div>
-
-    <div class="category-grid col-xs-12 col-sm-3 columns-4 text-color-white valign-bottom style-classic content-under product-category product last"		>
-		<a aria-label="Visit product category Rob Run" href="/product-category/rob-run/"><img src="https://r2kshop.com/wp-content/uploads/r2k-noel/img/2026/11/rob_run_HD-600x600.png.webp?v=4" alt="Rob Run" width="600" height="600" srcset="https://r2kshop.com/wp-content/uploads/r2k-noel/img/2026/11/rob_run_HD-600x600.png.webp?v=4 600w, https://r2kshop.com/wp-content/uploads/r2k-noel/img/2026/11/rob_run_HD-300x300.png.webp?v=4 300w, https://r2kshop.com/wp-content/uploads/r2k-noel/img/2026/11/rob_run_HD-1024x1024.png.webp?v=4 1024w, https://r2kshop.com/wp-content/uploads/r2k-noel/img/2026/11/rob_run_HD-150x150.png.webp?v=4 150w, https://r2kshop.com/wp-content/uploads/r2k-noel/img/2026/11/rob_run_HD-768x768.png.webp?v=4 768w, https://r2kshop.com/wp-content/uploads/r2k-noel/img/2026/11/rob_run_HD-100x100.png.webp?v=4 100w, https://r2kshop.com/wp-content/uploads/2026/11/rob_run_HD-1x1.png 1w, https://r2kshop.com/wp-content/uploads/2026/11/rob_run_HD-10x10.png 10w, https://r2kshop.com/wp-content/uploads/r2k-noel/img/2026/11/rob_run_HD.png.webp?v=4 1536w" sizes="(max-width: 767px) 50vw, (max-width: 1399px) 25vw, 340px" /></a>
-        <div class="categories-mask text-center text-uppercase">
-							<a aria-label="Visit product category Rob Run" href="/product-category/rob-run/">                        <h4>Rob Run</h4>
-                    </a>							<a aria-label="Visit product category Rob Run" href="/product-category/rob-run/"> <mark class="count">4 products</mark></a>			        </div>
-		
-		    
-    
-    </div>
-
-    <div class="category-grid col-xs-12 col-sm-3 columns-4 text-color-white valign-bottom style-classic content-under product-category product"		>
-		<a aria-label="Visit product category Roblox" href="/product-category/roblox/"><img src="https://r2kshop.com/wp-content/uploads/r2k-noel/img/2026/05/Roblox-600x600.png.webp?v=4" alt="Roblox" width="600" height="600" srcset="https://r2kshop.com/wp-content/uploads/r2k-noel/img/2026/05/Roblox-600x600.png.webp?v=4 600w, https://r2kshop.com/wp-content/uploads/r2k-noel/img/2026/05/Roblox-300x300.png.webp?v=4 300w, https://r2kshop.com/wp-content/uploads/r2k-noel/img/2026/05/Roblox-1024x1024.png.webp?v=4 1024w, https://r2kshop.com/wp-content/uploads/r2k-noel/img/2026/05/Roblox-150x150.png.webp?v=4 150w, https://r2kshop.com/wp-content/uploads/r2k-noel/img/2026/05/Roblox-768x768.png.webp?v=4 768w, https://r2kshop.com/wp-content/uploads/r2k-noel/img/2026/05/Roblox-100x100.png.webp?v=4 100w, https://r2kshop.com/wp-content/uploads/2026/05/Roblox-1x1.png 1w, https://r2kshop.com/wp-content/uploads/2026/05/Roblox-10x10.png 10w, https://r2kshop.com/wp-content/uploads/r2k-noel/img/2026/05/Roblox.png.webp?v=4 1200w" sizes="(max-width: 767px) 50vw, (max-width: 1399px) 25vw, 340px" /></a>
-        <div class="categories-mask text-center text-uppercase">
-							<a aria-label="Visit product category Roblox" href="/product-category/roblox/">                        <h4>Roblox</h4>
-                    </a>							<a aria-label="Visit product category Roblox" href="/product-category/roblox/"> <mark class="count">3 products</mark></a>			        </div>
-		
-		    
-    
-    </div>
-
-    <div class="category-grid col-xs-12 col-sm-3 columns-4 text-color-white valign-bottom style-classic content-under product-category product last"		>
-		<a aria-label="Visit product category Rust" href="/product-category/rust/"><img src="https://r2kshop.com/wp-content/uploads/r2k-noel/img/2025/02/BK2_rust-600x600.png.webp?v=4" alt="Rust" width="600" height="600" srcset="https://r2kshop.com/wp-content/uploads/r2k-noel/img/2025/02/BK2_rust-600x600.png.webp?v=4 600w, https://r2kshop.com/wp-content/uploads/r2k-noel/img/2025/02/BK2_rust-100x100.png.webp?v=4 100w, https://r2kshop.com/wp-content/uploads/r2k-noel/img/2025/02/BK2_rust-300x300.png.webp?v=4 300w, https://r2kshop.com/wp-content/uploads/r2k-noel/img/2025/02/BK2_rust-150x150.png.webp?v=4 150w, https://r2kshop.com/wp-content/uploads/r2k-noel/img/2025/02/BK2_rust-768x768.png.webp?v=4 768w, https://r2kshop.com/wp-content/uploads/2025/02/BK2_rust-1x1.png 1w, https://r2kshop.com/wp-content/uploads/2025/02/BK2_rust-10x10.png 10w, https://r2kshop.com/wp-content/uploads/r2k-noel/img/2025/02/BK2_rust.png.webp?v=4 1000w" sizes="(max-width: 767px) 50vw, (max-width: 1399px) 25vw, 340px" /></a>
-        <div class="categories-mask text-center text-uppercase">
-							<a aria-label="Visit product category Rust" href="/product-category/rust/">                        <h4>Rust</h4>
-                    </a>							<a aria-label="Visit product category Rust" href="/product-category/rust/"> <mark class="count">5 products</mark></a>			        </div>
-		
-		    
-    
-    </div>
-
-    <div class="category-grid col-xs-12 col-sm-3 columns-4 text-color-white valign-bottom style-classic content-under product-category product"		>
-		<a aria-label="Visit product category RedM" href="/product-category/redm/"><img src="https://r2kshop.com/wp-content/uploads/r2k-noel/img/2026/05/redmmm-600x600.png.webp?v=4" alt="RedM" width="600" height="600" srcset="https://r2kshop.com/wp-content/uploads/r2k-noel/img/2026/05/redmmm-600x600.png.webp?v=4 600w, https://r2kshop.com/wp-content/uploads/r2k-noel/img/2026/05/redmmm-300x300.png.webp?v=4 300w, https://r2kshop.com/wp-content/uploads/r2k-noel/img/2026/05/redmmm-1024x1024.png.webp?v=4 1024w, https://r2kshop.com/wp-content/uploads/r2k-noel/img/2026/05/redmmm-150x150.png.webp?v=4 150w, https://r2kshop.com/wp-content/uploads/r2k-noel/img/2026/05/redmmm-768x768.png.webp?v=4 768w, https://r2kshop.com/wp-content/uploads/r2k-noel/img/2026/05/redmmm-100x100.png.webp?v=4 100w, https://r2kshop.com/wp-content/uploads/2026/05/redmmm-1x1.png 1w, https://r2kshop.com/wp-content/uploads/2026/05/redmmm-10x10.png 10w, https://r2kshop.com/wp-content/uploads/r2k-noel/img/2026/05/redmmm.png.webp?v=4 1254w" sizes="(max-width: 767px) 50vw, (max-width: 1399px) 25vw, 340px" /></a>
-        <div class="categories-mask text-center text-uppercase">
-							<a aria-label="Visit product category RedM" href="/product-category/redm/">                        <h4>RedM</h4>
-                    </a>							<a aria-label="Visit product category RedM" href="/product-category/redm/"> <mark class="count">2 products</mark></a>			        </div>
-		
-		    
-    
-    </div>
-
-    <div class="category-grid col-xs-12 col-sm-3 columns-4 text-color-white valign-bottom style-classic content-under product-category product last"		>
-		<a aria-label="Visit product category Rainbow Six Siege" href="/product-category/r6s/"><img src="https://r2kshop.com/wp-content/uploads/r2k-noel/img/2026/04/r2k_r6.png.webp?v=4" alt="Rainbow Six Siege" width="600" height="600" srcset="https://r2kshop.com/wp-content/uploads/r2k-noel/img/2026/04/r2k_r6.png.webp?v=4 512w, https://r2kshop.com/wp-content/uploads/r2k-noel/img/2026/04/r2k_r6-300x300.png.webp?v=4 300w, https://r2kshop.com/wp-content/uploads/r2k-noel/img/2026/04/r2k_r6-150x150.png.webp?v=4 150w, https://r2kshop.com/wp-content/uploads/r2k-noel/img/2026/04/r2k_r6-100x100.png.webp?v=4 100w, https://r2kshop.com/wp-content/uploads/2026/04/r2k_r6-1x1.png 1w, https://r2kshop.com/wp-content/uploads/2026/04/r2k_r6-10x10.png 10w" sizes="(max-width: 767px) 50vw, (max-width: 1399px) 25vw, 340px" /></a>
-        <div class="categories-mask text-center text-uppercase">
-							<a aria-label="Visit product category Rainbow Six Siege" href="/product-category/r6s/">                        <h4>Rainbow Six Siege</h4>
-                    </a>							<a aria-label="Visit product category Rainbow Six Siege" href="/product-category/r6s/"> <mark class="count">1 product</mark></a>			        </div>
-		
-		    
-    
-    </div>
-
-    <div class="category-grid col-xs-12 col-sm-3 columns-4 text-color-white valign-bottom style-classic content-under product-category product"		>
-		<a aria-label="Visit product category Call Of Duty" href="/product-category/call-of-duty/"><img src="https://r2kshop.com/wp-content/uploads/r2k-noel/img/2025/01/RK2_COD-600x600.png.webp?v=4" alt="Call Of Duty" width="600" height="600" srcset="https://r2kshop.com/wp-content/uploads/r2k-noel/img/2025/01/RK2_COD-600x600.png.webp?v=4 600w, https://r2kshop.com/wp-content/uploads/r2k-noel/img/2025/01/RK2_COD-100x100.png.webp?v=4 100w, https://r2kshop.com/wp-content/uploads/r2k-noel/img/2025/01/RK2_COD-300x300.png.webp?v=4 300w, https://r2kshop.com/wp-content/uploads/r2k-noel/img/2025/01/RK2_COD-150x150.png.webp?v=4 150w, https://r2kshop.com/wp-content/uploads/r2k-noel/img/2025/01/RK2_COD-768x768.png.webp?v=4 768w, https://r2kshop.com/wp-content/uploads/2025/01/RK2_COD-1x1.png 1w, https://r2kshop.com/wp-content/uploads/2025/01/RK2_COD-10x10.png 10w, https://r2kshop.com/wp-content/uploads/r2k-noel/img/2025/01/RK2_COD.png.webp?v=4 1000w" sizes="(max-width: 767px) 50vw, (max-width: 1399px) 25vw, 340px" /></a>
-        <div class="categories-mask text-center text-uppercase">
-							<a aria-label="Visit product category Call Of Duty" href="/product-category/call-of-duty/">                        <h4>Call Of Duty</h4>
-                    </a>							<a aria-label="Visit product category Call Of Duty" href="/product-category/call-of-duty/"> <mark class="count">2 products</mark></a>			        </div>
-		
-		    
-    
-    </div>
-
-    <div class="category-grid col-xs-12 col-sm-3 columns-4 text-color-white valign-bottom style-classic content-under product-category product last"		>
-		<a aria-label="Visit product category DayZ" href="/product-category/dayz/"><img src="https://r2kshop.com/wp-content/uploads/r2k-noel/img/2026/06/DAYZ-600x600.png.webp?v=4" alt="DayZ" width="600" height="600" srcset="https://r2kshop.com/wp-content/uploads/r2k-noel/img/2026/06/DAYZ-600x600.png.webp?v=4 600w, https://r2kshop.com/wp-content/uploads/r2k-noel/img/2026/06/DAYZ-300x300.png.webp?v=4 300w, https://r2kshop.com/wp-content/uploads/r2k-noel/img/2026/06/DAYZ-1024x1024.png.webp?v=4 1024w, https://r2kshop.com/wp-content/uploads/r2k-noel/img/2026/06/DAYZ-150x150.png.webp?v=4 150w, https://r2kshop.com/wp-content/uploads/r2k-noel/img/2026/06/DAYZ-768x768.png.webp?v=4 768w, https://r2kshop.com/wp-content/uploads/r2k-noel/img/2026/06/DAYZ-100x100.png.webp?v=4 100w, https://r2kshop.com/wp-content/uploads/2026/06/DAYZ-1x1.png 1w, https://r2kshop.com/wp-content/uploads/2026/06/DAYZ-10x10.png 10w, https://r2kshop.com/wp-content/uploads/r2k-noel/img/2026/06/DAYZ.png.webp?v=4 1200w" sizes="(max-width: 767px) 50vw, (max-width: 1399px) 25vw, 340px" /></a>
-        <div class="categories-mask text-center text-uppercase">
-							<a aria-label="Visit product category DayZ" href="/product-category/dayz/">                        <h4>DayZ</h4>
-                    </a>							<a aria-label="Visit product category DayZ" href="/product-category/dayz/"> <mark class="count">4 products</mark></a>			        </div>
-		
-		    
-    
-    </div>
-
-    <div class="category-grid col-xs-12 col-sm-3 columns-4 text-color-white valign-bottom style-classic content-under product-category product"		>
-		<a aria-label="Visit product category Escape From Tarkov" href="/product-category/escape-from-tarkov/"><img src="https://r2kshop.com/wp-content/uploads/r2k-noel/img/2026/06/EFT-600x600.png.webp?v=4" alt="Escape From Tarkov" width="600" height="600" srcset="https://r2kshop.com/wp-content/uploads/r2k-noel/img/2026/06/EFT-600x600.png.webp?v=4 600w, https://r2kshop.com/wp-content/uploads/r2k-noel/img/2026/06/EFT-300x300.png.webp?v=4 300w, https://r2kshop.com/wp-content/uploads/r2k-noel/img/2026/06/EFT-1024x1024.png.webp?v=4 1024w, https://r2kshop.com/wp-content/uploads/r2k-noel/img/2026/06/EFT-150x150.png.webp?v=4 150w, https://r2kshop.com/wp-content/uploads/r2k-noel/img/2026/06/EFT-768x768.png.webp?v=4 768w, https://r2kshop.com/wp-content/uploads/r2k-noel/img/2026/06/EFT-100x100.png.webp?v=4 100w, https://r2kshop.com/wp-content/uploads/2026/06/EFT-1x1.png 1w, https://r2kshop.com/wp-content/uploads/2026/06/EFT-10x10.png 10w, https://r2kshop.com/wp-content/uploads/r2k-noel/img/2026/06/EFT.png.webp?v=4 1200w" sizes="(max-width: 767px) 50vw, (max-width: 1399px) 25vw, 340px" /></a>
-        <div class="categories-mask text-center text-uppercase">
-							<a aria-label="Visit product category Escape From Tarkov" href="/product-category/escape-from-tarkov/">                        <h4>Escape From Tarkov</h4>
-                    </a>							<a aria-label="Visit product category Escape From Tarkov" href="/product-category/escape-from-tarkov/"> <mark class="count">4 products</mark></a>			        </div>
-		
-		    
-    
-    </div>
-
-    <div class="category-grid col-xs-12 col-sm-3 columns-4 text-color-white valign-bottom style-classic content-under product-category product last"		>
-		<a aria-label="Visit product category Scum" href="/product-category/scum/"><img src="https://r2kshop.com/wp-content/uploads/r2k-noel/img/2026/06/SCUM-600x600.png.webp?v=4" alt="Scum" width="600" height="600" srcset="https://r2kshop.com/wp-content/uploads/r2k-noel/img/2026/06/SCUM-600x600.png.webp?v=4 600w, https://r2kshop.com/wp-content/uploads/r2k-noel/img/2026/06/SCUM-300x300.png.webp?v=4 300w, https://r2kshop.com/wp-content/uploads/r2k-noel/img/2026/06/SCUM-1024x1024.png.webp?v=4 1024w, https://r2kshop.com/wp-content/uploads/r2k-noel/img/2026/06/SCUM-150x150.png.webp?v=4 150w, https://r2kshop.com/wp-content/uploads/r2k-noel/img/2026/06/SCUM-768x768.png.webp?v=4 768w, https://r2kshop.com/wp-content/uploads/r2k-noel/img/2026/06/SCUM-100x100.png.webp?v=4 100w, https://r2kshop.com/wp-content/uploads/2026/06/SCUM-1x1.png 1w, https://r2kshop.com/wp-content/uploads/2026/06/SCUM-10x10.png 10w, https://r2kshop.com/wp-content/uploads/r2k-noel/img/2026/06/SCUM.png.webp?v=4 1200w" sizes="(max-width: 767px) 50vw, (max-width: 1399px) 25vw, 340px" /></a>
-        <div class="categories-mask text-center text-uppercase">
-							<a aria-label="Visit product category Scum" href="/product-category/scum/">                        <h4>Scum</h4>
-                    </a>							<a aria-label="Visit product category Scum" href="/product-category/scum/"> <mark class="count">1 product</mark></a>			        </div>
-		
-		    
-    
-    </div>
-
-    <div class="category-grid col-xs-12 col-sm-3 columns-4 text-color-white valign-bottom style-classic content-under product-category product"		>
-		<a aria-label="Visit product category Wardogs" href="/product-category/wardogs/"><img src="https://r2kshop.com/wp-content/uploads/r2k-noel/img/2026/11/WARDOGS-600x600.png.webp?v=4" alt="Wardogs" width="600" height="600" srcset="https://r2kshop.com/wp-content/uploads/r2k-noel/img/2026/11/WARDOGS-600x600.png.webp?v=4 600w, https://r2kshop.com/wp-content/uploads/r2k-noel/img/2026/11/WARDOGS-300x300.png.webp?v=4 300w, https://r2kshop.com/wp-content/uploads/r2k-noel/img/2026/11/WARDOGS-1024x1024.png.webp?v=4 1024w, https://r2kshop.com/wp-content/uploads/r2k-noel/img/2026/11/WARDOGS-150x150.png.webp?v=4 150w, https://r2kshop.com/wp-content/uploads/r2k-noel/img/2026/11/WARDOGS-768x768.png.webp?v=4 768w, https://r2kshop.com/wp-content/uploads/r2k-noel/img/2026/11/WARDOGS-100x100.png.webp?v=4 100w, https://r2kshop.com/wp-content/uploads/2026/11/WARDOGS-1x1.png 1w, https://r2kshop.com/wp-content/uploads/2026/11/WARDOGS-10x10.png 10w, https://r2kshop.com/wp-content/uploads/r2k-noel/img/2026/11/WARDOGS.png.webp?v=4 1536w" sizes="(max-width: 767px) 50vw, (max-width: 1399px) 25vw, 340px" /></a>
-        <div class="categories-mask text-center text-uppercase">
-							<a aria-label="Visit product category Wardogs" href="/product-category/wardogs/">                        <h4>Wardogs</h4>
-                    </a>							<a aria-label="Visit product category Wardogs" href="/product-category/wardogs/"> <mark class="count">1 product</mark></a>			        </div>
-		
-		    
-    
-    </div>
-
-    <div class="category-grid col-xs-12 col-sm-3 columns-4 text-color-white valign-bottom style-classic content-under product-category product last"		>
-		<a aria-label="Visit product category GTA V" href="/product-category/gta/"><img src="https://r2kshop.com/wp-content/uploads/r2k-noel/img/2026/01/r2k_gta5-1.png.webp?v=4" alt="GTA V" width="600" height="600" srcset="https://r2kshop.com/wp-content/uploads/r2k-noel/img/2026/01/r2k_gta5-1.png.webp?v=4 512w, https://r2kshop.com/wp-content/uploads/r2k-noel/img/2026/01/r2k_gta5-1-300x300.png.webp?v=4 300w, https://r2kshop.com/wp-content/uploads/r2k-noel/img/2026/01/r2k_gta5-1-150x150.png.webp?v=4 150w, https://r2kshop.com/wp-content/uploads/r2k-noel/img/2026/01/r2k_gta5-1-100x100.png.webp?v=4 100w, https://r2kshop.com/wp-content/uploads/2026/01/r2k_gta5-1-1x1.png 1w, https://r2kshop.com/wp-content/uploads/2026/01/r2k_gta5-1-10x10.png 10w" sizes="(max-width: 767px) 50vw, (max-width: 1399px) 25vw, 340px" /></a>
-        <div class="categories-mask text-center text-uppercase">
-							<a aria-label="Visit product category GTA V" href="/product-category/gta/">                        <h4>GTA V</h4>
-                    </a>							<a aria-label="Visit product category GTA V" href="/product-category/gta/"> <mark class="count">3 products</mark></a>			        </div>
-		
-		    
-    
-    </div>
-
-    <div class="category-grid col-xs-12 col-sm-3 columns-4 text-color-white valign-bottom style-classic content-under product-category product"		>
-		<a aria-label="Visit product category Minecraft" href="/product-category/minecraft/"><img src="https://r2kshop.com/wp-content/uploads/r2k-noel/img/2025/12/r2k_mc.png.webp?v=4" alt="Minecraft" width="600" height="600" srcset="https://r2kshop.com/wp-content/uploads/r2k-noel/img/2025/12/r2k_mc.png.webp?v=4 512w, https://r2kshop.com/wp-content/uploads/r2k-noel/img/2025/12/r2k_mc-300x300.png.webp?v=4 300w, https://r2kshop.com/wp-content/uploads/r2k-noel/img/2025/12/r2k_mc-150x150.png.webp?v=4 150w, https://r2kshop.com/wp-content/uploads/r2k-noel/img/2025/12/r2k_mc-100x100.png.webp?v=4 100w, https://r2kshop.com/wp-content/uploads/2025/12/r2k_mc-1x1.png 1w, https://r2kshop.com/wp-content/uploads/2025/12/r2k_mc-10x10.png 10w" sizes="(max-width: 767px) 50vw, (max-width: 1399px) 25vw, 340px" /></a>
-        <div class="categories-mask text-center text-uppercase">
-							<a aria-label="Visit product category Minecraft" href="/product-category/minecraft/">                        <h4>Minecraft</h4>
-                    </a>							<a aria-label="Visit product category Minecraft" href="/product-category/minecraft/"> <mark class="count">2 products</mark></a>			        </div>
-		
-		    
-    
-    </div>
-
-    <div class="category-grid col-xs-12 col-sm-3 columns-4 text-color-white valign-bottom style-classic content-under product-category product last"		>
-		<a aria-label="Visit product category Apex Legends" href="/product-category/apex-legends/"><img src="https://r2kshop.com/wp-content/uploads/r2k-noel/img/2025/01/RK2_Apex-600x600.png.webp?v=4" alt="Apex Legends" width="600" height="600" srcset="https://r2kshop.com/wp-content/uploads/r2k-noel/img/2025/01/RK2_Apex-600x600.png.webp?v=4 600w, https://r2kshop.com/wp-content/uploads/r2k-noel/img/2025/01/RK2_Apex-100x100.png.webp?v=4 100w, https://r2kshop.com/wp-content/uploads/r2k-noel/img/2025/01/RK2_Apex-300x300.png.webp?v=4 300w, https://r2kshop.com/wp-content/uploads/r2k-noel/img/2025/01/RK2_Apex-150x150.png.webp?v=4 150w, https://r2kshop.com/wp-content/uploads/r2k-noel/img/2025/01/RK2_Apex-768x768.png.webp?v=4 768w, https://r2kshop.com/wp-content/uploads/2025/01/RK2_Apex-1x1.png 1w, https://r2kshop.com/wp-content/uploads/2025/01/RK2_Apex-10x10.png 10w, https://r2kshop.com/wp-content/uploads/r2k-noel/img/2025/01/RK2_Apex.png.webp?v=4 1000w" sizes="(max-width: 767px) 50vw, (max-width: 1399px) 25vw, 340px" /></a>
-        <div class="categories-mask text-center text-uppercase">
-							<a aria-label="Visit product category Apex Legends" href="/product-category/apex-legends/">                        <h4>Apex Legends</h4>
-                    </a>							<a aria-label="Visit product category Apex Legends" href="/product-category/apex-legends/"> <mark class="count">2 products</mark></a>			        </div>
-		
-		    
-    
-    </div>
-
-    <div class="category-grid col-xs-12 col-sm-3 columns-4 text-color-white valign-bottom style-classic content-under product-category product"		>
-		<a aria-label="Visit product category Arc Raiders" href="/product-category/arc-raiders/"><img src="https://r2kshop.com/wp-content/uploads/r2k-noel/img/2026/06/Arc_Raiders-600x600.png.webp?v=4" alt="Arc Raiders" width="600" height="600" srcset="https://r2kshop.com/wp-content/uploads/r2k-noel/img/2026/06/Arc_Raiders-600x600.png.webp?v=4 600w, https://r2kshop.com/wp-content/uploads/r2k-noel/img/2026/06/Arc_Raiders-300x300.png.webp?v=4 300w, https://r2kshop.com/wp-content/uploads/r2k-noel/img/2026/06/Arc_Raiders-1024x1024.png.webp?v=4 1024w, https://r2kshop.com/wp-content/uploads/r2k-noel/img/2026/06/Arc_Raiders-150x150.png.webp?v=4 150w, https://r2kshop.com/wp-content/uploads/r2k-noel/img/2026/06/Arc_Raiders-768x768.png.webp?v=4 768w, https://r2kshop.com/wp-content/uploads/r2k-noel/img/2026/06/Arc_Raiders-100x100.png.webp?v=4 100w, https://r2kshop.com/wp-content/uploads/2026/06/Arc_Raiders-1x1.png 1w, https://r2kshop.com/wp-content/uploads/2026/06/Arc_Raiders-10x10.png 10w, https://r2kshop.com/wp-content/uploads/r2k-noel/img/2026/06/Arc_Raiders.png.webp?v=4 1200w" sizes="(max-width: 767px) 50vw, (max-width: 1399px) 25vw, 340px" /></a>
-        <div class="categories-mask text-center text-uppercase">
-							<a aria-label="Visit product category Arc Raiders" href="/product-category/arc-raiders/">                        <h4>Arc Raiders</h4>
-                    </a>							<a aria-label="Visit product category Arc Raiders" href="/product-category/arc-raiders/"> <mark class="count">2 products</mark></a>			        </div>
-		
-		    
-    
-    </div>
-
-    <div class="category-grid col-xs-12 col-sm-3 columns-4 text-color-white valign-bottom style-classic content-under product-category product last"		>
-		<a aria-label="Visit product category Account" href="/product-category/account/"><img src="https://r2kshop.com/wp-content/uploads/r2k-noel/img/2025/01/RK2_Account-600x600.png.webp?v=4" alt="Account" width="600" height="600" srcset="https://r2kshop.com/wp-content/uploads/r2k-noel/img/2025/01/RK2_Account-600x600.png.webp?v=4 600w, https://r2kshop.com/wp-content/uploads/r2k-noel/img/2025/01/RK2_Account-100x100.png.webp?v=4 100w, https://r2kshop.com/wp-content/uploads/r2k-noel/img/2025/01/RK2_Account-300x300.png.webp?v=4 300w, https://r2kshop.com/wp-content/uploads/r2k-noel/img/2025/01/RK2_Account-150x150.png.webp?v=4 150w, https://r2kshop.com/wp-content/uploads/r2k-noel/img/2025/01/RK2_Account-768x768.png.webp?v=4 768w, https://r2kshop.com/wp-content/uploads/2025/01/RK2_Account-1x1.png 1w, https://r2kshop.com/wp-content/uploads/2025/01/RK2_Account-10x10.png 10w, https://r2kshop.com/wp-content/uploads/r2k-noel/img/2025/01/RK2_Account.png.webp?v=4 1000w" sizes="(max-width: 767px) 50vw, (max-width: 1399px) 25vw, 340px" /></a>
-        <div class="categories-mask text-center text-uppercase">
-							<a aria-label="Visit product category Account" href="/product-category/account/">                        <h4>Account</h4>
-                    </a>							<a aria-label="Visit product category Account" href="/product-category/account/"> <mark class="count">2 products</mark></a>			        </div>
-		
-		    
-    
-    </div>
-
-    <div class="category-grid col-xs-12 col-sm-3 columns-4 text-color-white valign-bottom style-classic content-under product-category product"		>
-		<a aria-label="Visit product category Privacy Protector" href="/product-category/privacy-protector/"><img src="https://r2kshop.com/wp-content/uploads/r2k-noel/img/2026/09/privacy-600x600.png.webp?v=4" alt="Privacy Protector" width="600" height="600" srcset="https://r2kshop.com/wp-content/uploads/r2k-noel/img/2026/09/privacy-600x600.png.webp?v=4 600w, https://r2kshop.com/wp-content/uploads/r2k-noel/img/2026/09/privacy-300x300.png.webp?v=4 300w, https://r2kshop.com/wp-content/uploads/r2k-noel/img/2026/09/privacy-1024x1024.png.webp?v=4 1024w, https://r2kshop.com/wp-content/uploads/r2k-noel/img/2026/09/privacy-150x150.png.webp?v=4 150w, https://r2kshop.com/wp-content/uploads/r2k-noel/img/2026/09/privacy-768x768.png.webp?v=4 768w, https://r2kshop.com/wp-content/uploads/r2k-noel/img/2026/09/privacy-100x100.png.webp?v=4 100w, https://r2kshop.com/wp-content/uploads/2026/09/privacy-1x1.png 1w, https://r2kshop.com/wp-content/uploads/2026/09/privacy-10x10.png 10w, https://r2kshop.com/wp-content/uploads/r2k-noel/img/2026/09/privacy.png.webp?v=4 1200w" sizes="(max-width: 767px) 50vw, (max-width: 1399px) 25vw, 340px" /></a>
-        <div class="categories-mask text-center text-uppercase">
-							<a aria-label="Visit product category Privacy Protector" href="/product-category/privacy-protector/">                        <h4>Privacy Protector</h4>
-                    </a>							<a aria-label="Visit product category Privacy Protector" href="/product-category/privacy-protector/"> <mark class="count">1 product</mark></a>			        </div>
-		
-		    
-    
-    </div>
-
-							
-														
-								</div>
-</div> <!-- .row -->												
+	<div class="et-loader product-ajax"><svg class="loader-circular" viewBox="25 25 50 50" width="30" height="30"><circle class="loader-path" cx="50" cy="50" r="20" fill="none" stroke-width="2" stroke-miterlimit="10"></circle></svg></div><div class="ajax-content clearfix" id="mzShopGrid"></div></div></div> <!-- .row -->												
 						                            <div class="after-shop-loop"></div>
 												
 																	
@@ -4308,7 +4114,7 @@ ins .woocommerce-Price-currencySymbol {
 			<div class="elementor-widget-wrap elementor-element-populated">
 						<div class="elementor-element elementor-element-63270671 elementor-widget elementor-widget-text-editor" data-id="63270671" data-element_type="widget" data-e-type="widget" data-widget_type="text-editor.default">
 				<div class="elementor-widget-container">
-									<p>Copyright © 2024 &#8211; 2026 &#8211; Mizak Service</p>								</div>
+									<p>Copyright Â© 2024 &#8211; 2026 &#8211; Mizak Service</p>								</div>
 				</div>
 					</div>
 		</div>
@@ -4356,7 +4162,7 @@ ins .woocommerce-Price-currencySymbol {
   <div class="wrap ft__in">
     <div class="ft__brand"><img src="/assets/mizak-logo.png" alt="" width="30" height="30" loading="lazy"><span>Mizak Service</span></div>
     <nav class="ft__links" aria-label="Footer"><a href="/terms/">Terms of use</a><a href="/privacy-policy/">Privacy Policy</a><a href="/refund-policy/">Refund Policy</a><a href="https://discord.gg/mizak" target="_blank" rel="noopener">Discord</a><a href="https://youtube.com/@r2klevrai" target="_blank" rel="noopener">Youtube</a></nav>
-    <div>Copyright © 2024 – 2026 – Mizak Service</div>
+    <div>Copyright Â© 2024 â€“ 2026 â€“ Mizak Service</div>
   </div>
 </footer>
 </div><script type="speculationrules">
@@ -4657,19 +4463,19 @@ var ElementorProFrontendConfig = {"ajaxurl":"https:\/\/r2kshop.com\/wp-admin\/ad
   window.r2kMoReady = true;
   var IMGS = '.products-loop .product-content-image > img:first-of-type, .category-grid > a > img';
 
-  // ----- Fiches : gérées par le script du haut (entrée dès la première image) ; ici, celles ajoutées après coup -----
+  // ----- Fiches : gÃ©rÃ©es par le script du haut (entrÃ©e dÃ¨s la premiÃ¨re image) ; ici, celles ajoutÃ©es aprÃ¨s coup -----
   function watchCards() {
     if (h.classList.contains('r2k-mo') && window.r2kMoScan) { window.r2kMoScan(); }
   }
 
-  // ----- Images : fondu une fois chargées -----
+  // ----- Images : fondu une fois chargÃ©es -----
   function watchImgs(root) {
     if (!h.classList.contains('r2k-mo')) { return; }
     var list = root.matches && root.matches(IMGS) ? [root] : root.querySelectorAll ? root.querySelectorAll(IMGS) : [];
     Array.prototype.forEach.call(list, function (img) {
       if (img.r2kImg) { return; }
       img.r2kImg = 1;
-      // Déjà là, ou image prioritaire du haut de page (elle s'affiche dès que possible, la fiche fait déjà son entrée).
+      // DÃ©jÃ  lÃ , ou image prioritaire du haut de page (elle s'affiche dÃ¨s que possible, la fiche fait dÃ©jÃ  son entrÃ©e).
       if ((img.complete && img.naturalWidth) || img.getAttribute('fetchpriority') === 'high' || img.hasAttribute('data-r2k-preload')) { return; }
       img.classList.add('r2k-img-wait');
       var done = function () {
@@ -4681,7 +4487,7 @@ var ElementorProFrontendConfig = {"ajaxurl":"https:\/\/r2kshop.com\/wp-admin\/ad
     });
   }
 
-  // ----- Aperçu : les liens du site gardent l'aperçu -----
+  // ----- AperÃ§u : les liens du site gardent l'aperÃ§u -----
   var SKIP = /\/(wp-admin|wp-login\.php|cart|checkout|my-account)(\/|$)|add-to-cart=|wc-ajax=|\.(png|jpe?g|webp|gif|svg|pdf|zip)$/i;
   function tagLinks(root) {
     if (!cfg.preview) { return; }
@@ -4710,7 +4516,7 @@ var ElementorProFrontendConfig = {"ajaxurl":"https:\/\/r2kshop.com\/wp-admin\/ad
     }).observe(d.body, { childList: true, subtree: true });
   }
 
-  // ----- Barre de chargement en haut pendant le passage à une autre page -----
+  // ----- Barre de chargement en haut pendant le passage Ã  une autre page -----
   var bar = d.createElement('div');
   bar.className = 'r2k-bar';
   bar.setAttribute('aria-hidden', 'true');
@@ -4726,9 +4532,9 @@ var ElementorProFrontendConfig = {"ajaxurl":"https:\/\/r2kshop.com\/wp-admin\/ad
   d.addEventListener('click', function (e) {
     if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || !e.target.closest) { return; }
     var a = e.target.closest('a[href]');
-    var card = !a && !e.target.closest(NOT_NAV) ? e.target.closest('.content-product') : null; // fiche entière cliquable
+    var card = !a && !e.target.closest(NOT_NAV) ? e.target.closest('.content-product') : null; // fiche entiÃ¨re cliquable
     if (!a && !card) { return; }
-    setTimeout(function () { // après les scripts du thème : s'ils ont bloqué le lien (panier latéral, filtres…), pas de barre
+    setTimeout(function () { // aprÃ¨s les scripts du thÃ¨me : s'ils ont bloquÃ© le lien (panier latÃ©ral, filtresâ€¦), pas de barre
       if (e.defaultPrevented) { return; }
       if (a) {
         var raw = a.getAttribute('href') || '';
@@ -4765,7 +4571,7 @@ var ElementorProFrontendConfig = {"ajaxurl":"https:\/\/r2kshop.com\/wp-admin\/ad
     window.jQuery(d.body).on('added_to_cart wc_fragments_refreshed wc_fragments_loaded removed_from_cart', function () { setTimeout(checkQty, 30); });
   }
 
-  // iOS : sans écouteur tactile, l'effet « appuyé » ne s'affiche pas.
+  // iOS : sans Ã©couteur tactile, l'effet Â« appuyÃ© Â» ne s'affiche pas.
   d.addEventListener('touchstart', function () {}, { passive: true });
 })();
 </script>
@@ -4781,13 +4587,13 @@ var ElementorProFrontendConfig = {"ajaxurl":"https:\/\/r2kshop.com\/wp-admin\/ad
     });
   }
 
-  // 3. Retour arrière (page restaurée par le navigateur) : les panneaux latéraux restés ouverts sont refermés.
+  // 3. Retour arriÃ¨re (page restaurÃ©e par le navigateur) : les panneaux latÃ©raux restÃ©s ouverts sont refermÃ©s.
   window.addEventListener('pageshow', function (e) {
     if (!e.persisted) { return; }
     each('.etheme-elementor-off-canvas--active .etheme-elementor-off-canvas__close-button', function (b) { b.click(); });
   });
 
-  // 4a. Recherche de l'en-tête au clavier : le texte animé qui remplace le champ devient un vrai bouton.
+  // 4a. Recherche de l'en-tÃªte au clavier : le texte animÃ© qui remplace le champ devient un vrai bouton.
   each('.etheme-search-input-placeholder', function (s) {
     if (!s.hasAttribute('tabindex')) { s.setAttribute('tabindex', '0'); }
     s.setAttribute('role', 'button');
@@ -4800,7 +4606,7 @@ var ElementorProFrontendConfig = {"ajaxurl":"https:\/\/r2kshop.com\/wp-admin\/ad
       if (i) { setTimeout(function () { i.focus(); }, 60); }
     });
   });
-  // … et un envoi avec le champ vide ouvre le champ au lieu d'une recherche vide.
+  // â€¦ et un envoi avec le champ vide ouvre le champ au lieu d'une recherche vide.
   d.addEventListener('submit', function (e) {
     var f = e.target;
     if (!f || !f.querySelector) { return; }
@@ -4811,20 +4617,20 @@ var ElementorProFrontendConfig = {"ajaxurl":"https:\/\/r2kshop.com\/wp-admin\/ad
     setTimeout(function () { i.focus(); }, 60);
   }, true);
 
-  // 4b. Boutons « menu » sans adresse (menu mobile, compte) : atteignables avec Tab, Entrée / Espace les ouvrent.
+  // 4b. Boutons Â« menu Â» sans adresse (menu mobile, compte) : atteignables avec Tab, EntrÃ©e / Espace les ouvrent.
   each('a.etheme-elementor-off-canvas__toggle_button[role="button"]:not([href]):not([tabindex])', function (a) {
     a.setAttribute('tabindex', '0');
     keyClick(a);
   });
 
-  // 5. Titres de colonnes du pied de page : plus de lien vers « # ».
+  // 5. Titres de colonnes du pied de page : plus de lien vers Â« # Â».
   each('a.et-column-title[href="#"]', function (a) {
     if (!a.closest('footer, .elementor-location-footer, [data-elementor-type="footer"], .footer')) { return; }
     a.removeAttribute('href');
     a.style.cursor = 'default';
   });
 
-  // 6. Téléphone, fiche produit : zone des boutons d'achat en bas de l'écran → pop-up de ventes et « haut de page » cachés.
+  // 6. TÃ©lÃ©phone, fiche produit : zone des boutons d'achat en bas de l'Ã©cran â†’ pop-up de ventes et Â« haut de page Â» cachÃ©s.
   if (d.body && d.body.classList.contains('single-product') && window.matchMedia) {
     var mq = window.matchMedia('(max-width: 767px)'), queued = false;
     var check = function () {
@@ -4885,8 +4691,8 @@ var ElementorProFrontendConfig = {"ajaxurl":"https:\/\/r2kshop.com\/wp-admin\/ad
   function hide() { if (box) { box.classList.remove('is-on'); } }
 
   function showNext() {
-    // pas par-dessus : paiement express ouvert, panneau latéral ouvert (panier, menu), ou boutons d'achat en bas de
-    // l'écran sur téléphone (classe posée par r2k-bugfixes.php) — il réessaie plus tard
+    // pas par-dessus : paiement express ouvert, panneau latÃ©ral ouvert (panier, menu), ou boutons d'achat en bas de
+    // l'Ã©cran sur tÃ©lÃ©phone (classe posÃ©e par r2k-bugfixes.php) â€” il rÃ©essaie plus tard
     var de = document.documentElement;
     if (document.hidden || de.classList.contains('r2k-qc-open') || de.classList.contains('r2k-buyzone') || document.body.classList.contains('etheme-elementor-off-canvas--shown')) { schedule(); return; }
     var i = parseInt(ss.get(KEY_I) || '0', 10) % sales.length;
@@ -4898,10 +4704,10 @@ var ElementorProFrontendConfig = {"ajaxurl":"https:\/\/r2kshop.com\/wp-admin\/ad
       '<span class="r2k-sp-txt">' +
         '<span class="r2k-sp-who">' + (s.c ? 'Someone from ' + esc(s.c) : 'Someone') + ' purchased</span>' +
         '<span class="r2k-sp-what">' + esc(s.p) + '</span>' +
-        '<span class="r2k-sp-meta">' + (s.v ? '<span class="r2k-sp-lic">' + esc(s.v) + '</span><span class="r2k-sp-dot">·</span>' : '') + '<span>' + esc(ago(s.t)) + '</span><span class="r2k-sp-dot">·</span><span class="r2k-sp-ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="r2k-sp-okt">Verified</span></span></span>' +
+        '<span class="r2k-sp-meta">' + (s.v ? '<span class="r2k-sp-lic">' + esc(s.v) + '</span><span class="r2k-sp-dot">Â·</span>' : '') + '<span>' + esc(ago(s.t)) + '</span><span class="r2k-sp-dot">Â·</span><span class="r2k-sp-ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="r2k-sp-okt">Verified</span></span></span>' +
       '</span>' +
       '<button type="button" class="r2k-sp-x" aria-label="Hide notifications">&times;</button>';
-    void box.offsetWidth; // départ de l'animation sans attendre l'image suivante du navigateur
+    void box.offsetWidth; // dÃ©part de l'animation sans attendre l'image suivante du navigateur
     box.classList.add('is-on');
     shown++;
     clearTimeout(hideTimer);

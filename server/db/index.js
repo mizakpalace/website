@@ -262,6 +262,7 @@ function initSchema() {
       slug TEXT NOT NULL UNIQUE,
       name TEXT NOT NULL,
       description TEXT DEFAULT '',
+      image_url TEXT DEFAULT '/assets/mizak-logo.png',
       is_hidden INTEGER NOT NULL DEFAULT 0,
       sort_order INTEGER NOT NULL DEFAULT 0,
       created_at TEXT NOT NULL DEFAULT (datetime('now'))
@@ -272,6 +273,12 @@ function initSchema() {
     INSERT OR IGNORE INTO site_settings (key, value) VALUES ('maintenance_mode', '0');
     INSERT OR IGNORE INTO site_settings (key, value) VALUES ('maintenance_message', 'Mizak Service est actuellement en maintenance. Nous revenons très vite.');
   `);
+
+  // Safe migrations for existing DBs
+  const catCols = db.prepare('PRAGMA table_info(categories)').all().map((c) => c.name);
+  if (!catCols.includes('image_url')) {
+    db.exec("ALTER TABLE categories ADD COLUMN image_url TEXT DEFAULT '/assets/mizak-logo.png'");
+  }
 }
 
 initSchema();

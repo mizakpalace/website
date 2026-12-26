@@ -83,6 +83,45 @@ app.get('/api/status', (_req, res) => {
   res.json({ products });
 });
 
+// Public dynamic Shop catalog (categories + products created in Admin)
+app.get('/api/shop', (_req, res) => {
+  const categories = db.prepare(`
+    SELECT id, slug, name, description, image_url, sort_order
+    FROM categories
+    WHERE is_hidden = 0
+    ORDER BY sort_order ASC, id DESC
+  `).all();
+  const products = db.prepare(`
+    SELECT id, slug, name, category, description, image_url, status
+    FROM products
+    WHERE is_hidden = 0
+    ORDER BY id DESC
+  `).all();
+  const plans = db.prepare('SELECT id, product_id, label, duration_seconds, price_cents FROM product_plans WHERE is_active = 1 ORDER BY price_cents ASC').all();
+  const plansByProd = new Map();
+  for (const pl of plans) {
+    if (!plansByProd.has(pl.product_id)) plansByProd.set(pl.product_id, []);
+    plansByProd.get(pl.product_id).push(pl);
+  }
+  const enrichedProducts = products.map((p) => ({
+    ...p,
+    plans: plansByProd.get(p.id) || [],
+  }));
+  const enrichedCategories = categories.map((c) => {
+    const count = enrichedProducts.filter((p) => {
+      const pc = String(p.category || '').trim().toLowerCase();
+      return pc === c.slug.toLowerCase() || pc === c.name.toLowerCase();
+    }).length;
+    return { ...c, product_count: count };
+  });
+  res.json({ categories: enrichedCategories, products: enrichedProducts });
+});
+
+// Dynamic category route -> renders /shop/index.html which loads the category via /api/shop
+app.get(['/product-category/:slug', '/product-category/:slug/'], (_req, res) => {
+  res.sendFile(path.resolve(__dirname, '../public/shop/index.html'));
+});
+
 // Public site CMS config (texts, promo bar, discord link, stats, custom CSS)
 app.get('/api/site-config', (_req, res) => {
   const rows = db.prepare("SELECT key, value FROM site_settings WHERE key LIKE 'cms_%'").all();

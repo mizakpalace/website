@@ -286,18 +286,21 @@
           window.__cats = categories;
           panel.innerHTML = `
             <div class="mz-card">
-              <h3 style="margin:0 0 12px;">Nouvelle catégorie (ou custom)</h3>
+              <h3 style="margin:0 0 12px;">Nouvelle catégorie</h3>
               <form id="catf" class="mz-row" style="margin:0;">
                 <input id="cats" class="mz-input" placeholder="slug (ex: valorant)" required>
                 <input id="catn" class="mz-input" placeholder="Nom (ex: Valorant)" required>
                 <input id="catd" class="mz-input" placeholder="Description" style="flex:1;">
+                <input id="cati" class="mz-input" placeholder="URL image (optionnel)">
+                <input id="cat_file" class="mz-input" type="file" accept=".png,.jpg,.jpeg,.webp,.gif" title="Uploader une image depuis ton PC">
                 <input id="cato" class="mz-input" type="number" value="0" placeholder="Ordre" style="width:80px;">
                 <button class="btn btn--primary btn-sm">Créer</button>
               </form>
             </div>
             <div id="catEditBox"></div>
-            <table><thead><tr><th>Ordre</th><th>Nom</th><th>Slug</th><th>Description</th><th>Statut</th><th>Actions</th></tr></thead><tbody>
+            <table><thead><tr><th>Image</th><th>Ordre</th><th>Nom</th><th>Slug</th><th>Description</th><th>Statut</th><th>Actions</th></tr></thead><tbody>
               ${categories.map(c => `<tr>
+                <td><img src="${c.image_url || '/assets/mizak-logo.png'}" alt="" style="width:36px;height:36px;object-fit:cover;border-radius:8px;border:1px solid rgba(255,255,255,0.12);"></td>
                 <td>${c.sort_order ?? 0}</td>
                 <td><strong>${c.name}</strong></td>
                 <td><code>${c.slug}</code></td>
@@ -308,11 +311,30 @@
                   <button class="btn o-glass btn-sm" onclick="act('/api/admin/categories/${c.id}','PUT','categories',{is_hidden:${c.is_hidden?0:1}})">${c.is_hidden?'Afficher':'Masquer'}</button>
                   <button class="btn o-glass btn-sm" style="color:#f87171;" onclick="act('/api/admin/categories/${c.id}','DELETE','categories')">Suppr</button>
                 </td>
-              </tr>`).join('') || '<tr><td colspan="6">Aucune catégorie.</td></tr>'}
+              </tr>`).join('') || '<tr><td colspan="7">Aucune catégorie.</td></tr>'}
             </tbody></table>`;
           catf.onsubmit = async (e) => {
             e.preventDefault();
-            await api('/api/admin/categories', { method: 'POST', body: JSON.stringify({ slug: cats.value, name: catn.value, description: catd.value, sort_order: Number(cato.value || 0) }) });
+            const created = await api('/api/admin/categories', {
+              method: 'POST',
+              body: JSON.stringify({
+                slug: cats.value,
+                name: catn.value,
+                description: catd.value,
+                image_url: cati.value || '/assets/mizak-logo.png',
+                sort_order: Number(cato.value || 0),
+              }),
+            });
+            if (cat_file.files && cat_file.files[0] && created?.id) {
+              const fd = new FormData();
+              fd.append('image', cat_file.files[0]);
+              await fetch(`/api/admin/categories/${created.id}/image`, {
+                method: 'POST',
+                headers: { 'x-csrf-token': csrf() },
+                body: fd,
+              });
+            }
+            notify('Catégorie créée.');
             showTab('categories');
           };
         } else if (name === 'versions') {
@@ -548,6 +570,8 @@
           <form id="cef" class="mz-row" style="margin:0;">
             <input id="cen" class="mz-input" value="${c.name}" placeholder="Nom" required>
             <input id="ced" class="mz-input" value="${c.description || ''}" placeholder="Description" style="flex:1;">
+            <input id="cei" class="mz-input" value="${c.image_url || ''}" placeholder="URL image">
+            <input id="cef_file" class="mz-input" type="file" accept=".png,.jpg,.jpeg,.webp,.gif" title="Ou uploader une image depuis ton PC">
             <input id="ceo" class="mz-input" type="number" value="${c.sort_order ?? 0}" placeholder="Ordre" style="width:85px;">
             <button class="btn btn--primary btn-sm">Enregistrer</button>
             <button type="button" class="btn o-glass btn-sm" onclick="catEditBox.innerHTML=''">Annuler</button>
@@ -557,8 +581,22 @@
         e.preventDefault();
         await api(`/api/admin/categories/${id}`, {
           method: 'PUT',
-          body: JSON.stringify({ name: cen.value, description: ced.value, sort_order: Number(ceo.value || 0) }),
+          body: JSON.stringify({
+            name: cen.value,
+            description: ced.value,
+            image_url: cei.value || '/assets/mizak-logo.png',
+            sort_order: Number(ceo.value || 0),
+          }),
         });
+        if (cef_file.files && cef_file.files[0]) {
+          const fd = new FormData();
+          fd.append('image', cef_file.files[0]);
+          await fetch(`/api/admin/categories/${id}/image`, {
+            method: 'POST',
+            headers: { 'x-csrf-token': csrf() },
+            body: fd,
+          });
+        }
         notify('Catégorie mise à jour.');
         showTab('categories');
       };

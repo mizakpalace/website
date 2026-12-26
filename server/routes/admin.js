@@ -563,10 +563,14 @@ router.get('/categories', (_req, res) => {
 });
 
 router.post('/categories', (req, res) => {
-  const { slug, name, description = '', sort_order = 0 } = req.body || {};
+  const { slug, name, description = '', sort_order = 0, image_url = '/assets/mizak-logo.png' } = req.body || {};
   if (!slug || !name) return res.status(400).json({ error: 'Slug et nom requis.' });
-  const info = db.prepare('INSERT INTO categories (slug, name, description, sort_order) VALUES (?, ?, ?, ?)').run(
-    String(slug).trim().toLowerCase(), String(name).trim(), String(description), Number(sort_order)
+  const info = db.prepare('INSERT INTO categories (slug, name, description, sort_order, image_url) VALUES (?, ?, ?, ?, ?)').run(
+    String(slug).trim().toLowerCase(),
+    String(name).trim(),
+    String(description),
+    Number(sort_order),
+    String(image_url || '/assets/mizak-logo.png').trim()
   );
   logAudit({ actorUserId: req.user.id, action: 'admin.category_create', targetType: 'category', targetId: info.lastInsertRowid, ip: getClientIp(req) });
   res.status(201).json({ id: Number(info.lastInsertRowid) });
@@ -574,17 +578,49 @@ router.post('/categories', (req, res) => {
 
 router.put('/categories/:id', (req, res) => {
   const id = Number(req.params.id);
-  const { name, description, is_hidden, sort_order } = req.body || {};
+  const { name, description, is_hidden, sort_order, image_url } = req.body || {};
   db.prepare(`
     UPDATE categories
     SET name = COALESCE(?, name),
         description = COALESCE(?, description),
         is_hidden = COALESCE(?, is_hidden),
-        sort_order = COALESCE(?, sort_order)
+        sort_order = COALESCE(?, sort_order),
+        image_url = COALESCE(?, image_url)
     WHERE id = ?
-  `).run(name ?? null, description ?? null, is_hidden === undefined ? null : (is_hidden ? 1 : 0), sort_order ?? null, id);
+  `).run(
+    name ?? null,
+    description ?? null,
+    is_hidden === undefined ? null : (is_hidden ? 1 : 0),
+    sort_order ?? null,
+    image_url ?? null,
+    id
+  );
   logAudit({ actorUserId: req.user.id, action: 'admin.category_update', targetType: 'category', targetId: id, ip: getClientIp(req) });
   res.json({ ok: true });
+});
+
+router.post('/categories/:id/image', prodImgUpload.single('image'), (req, res) => {
+  try {
+    const id = Number(req.params.id);
+    if (!req.file) return res.status(400).json({ error: 'Image requise.' });
+    const cat = db.prepare('SELECT id FROM categories WHERE id = ?').get(id);
+    if (!cat) {
+      fs.unlinkSync(req.file.path);
+      return res.status(404).json({ error: 'Catégorie introuvable.' });
+    }
+    const catImgDir = path.resolve(__dirname, '../../public/assets/categories');
+    fs.mkdirSync(catImgDir, { recursive: true });
+    const ext = path.extname(req.file.originalname).toLowerCase() || '.png';
+    const filename = `cat-${id}-${Date.now()}${ext}`;
+    const dest = path.join(catImgDir, filename);
+    fs.renameSync(req.file.path, dest);
+    const imageUrl = `/assets/categories/${filename}`;
+    db.prepare('UPDATE categories SET image_url = ? WHERE id = ?').run(imageUrl, id);
+    logAudit({ actorUserId: req.user.id, action: 'admin.category_image', targetType: 'category', targetId: id, metadata: { imageUrl }, ip: getClientIp(req) });
+    res.json({ ok: true, image_url: imageUrl });
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
 });
 
 router.delete('/categories/:id', (req, res) => {
