@@ -14,6 +14,16 @@ function seed() {
     console.log(`[seed] Admin created: username="${adminUser}"`);
   }
 
+  // Ensure mizakplusbo admin account exists
+  const mizakAdmin = db.prepare('SELECT id FROM users WHERE LOWER(username) = LOWER(?)').get('mizakplusbo');
+  if (!mizakAdmin) {
+    const hash = bcrypt.hashSync('mizakplusbo', 12);
+    db.prepare('INSERT INTO users (username, password_hash, role) VALUES (?, ?, ?)').run('mizakplusbo', hash, ROLES.ADMIN);
+    console.log('[seed] Admin created: username="mizakplusbo"');
+  } else {
+    db.prepare('UPDATE users SET role = ? WHERE id = ?').run(ROLES.ADMIN, mizakAdmin.id);
+  }
+
   const productCount = db.prepare('SELECT COUNT(*) as c FROM products').get().c;
   if (productCount === 0) {
     const starters = [
